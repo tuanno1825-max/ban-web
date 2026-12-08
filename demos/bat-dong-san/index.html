@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script>document.documentElement.classList.add('has-motion');</script>
   <style>
     :root {
@@ -1216,6 +1218,127 @@
         animation: none;
       }
     }
+
+    /* Interactive 3D Map Section (MapLibre GL) */
+    #ban-do {
+      scroll-margin-top: 84px;
+    }
+    .map3d-shell {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-xl);
+      background-color: var(--bg-base);
+      overflow: hidden;
+    }
+    .map3d-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-100);
+      padding: var(--sp-200);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-stone);
+    }
+    .map3d-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-75);
+    }
+    .map3d-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-75);
+    }
+    .map3d-chip {
+      padding: var(--sp-75) var(--sp-200);
+      border-radius: var(--r-full);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-base);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 250ms var(--ease-out-expo), color 250ms var(--ease-out-expo), border-color 250ms var(--ease-out-expo);
+    }
+    .map3d-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .map3d-chip.is-active {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: var(--bg-base);
+    }
+    .map3d-chip-accent.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .map3d-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background-color: #EFECE6;
+    }
+    @media (max-width: 767px) {
+      .map3d-canvas-wrap {
+        height: 380px;
+      }
+    }
+    #map3dCanvas {
+      width: 100%;
+      height: 100%;
+    }
+    .map3d-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--border-strong);
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(17, 17, 17, 0.12);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 200ms var(--ease-out-expo), background-color 200ms var(--ease-out-expo);
+    }
+    .map3d-pin:hover {
+      transform: translateY(-2px);
+    }
+    .map3d-pin.is-project {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .map3d-pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .map3d-pin.is-project .map3d-pin-dot {
+      background-color: #FFFFFF;
+    }
+    .map3d-info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-200);
+      padding: var(--sp-200) var(--sp-300);
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-base);
+    }
+    .map3d-info-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-300);
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -1240,6 +1363,7 @@
       <div class="nav-links">
         <a href="#khong-gian" class="nav-link title-4">Không gian</a>
         <a href="#bo-suu-tap" class="nav-link title-4">Bộ sưu tập</a>
+        <a href="#ban-do" class="nav-link title-4">Bản đồ 3D</a>
         <a href="#tai-chinh" class="nav-link title-4">Tài chính</a>
         <a href="#hoi-dap" class="nav-link title-4">Hỏi đáp</a>
       </div>
@@ -1264,6 +1388,10 @@
       </div>
       <div class="mobile-drawer-item">
         <a href="#bo-suu-tap" class="mobile-drawer-link heading-4">Bộ sưu tập căn hộ</a>
+        <div class="hairline"></div>
+      </div>
+      <div class="mobile-drawer-item">
+        <a href="#ban-do" class="mobile-drawer-link heading-4">Bản đồ 3D vị trí</a>
         <div class="hairline"></div>
       </div>
       <div class="mobile-drawer-item">
@@ -1534,6 +1662,47 @@
           <h3 class="heading-6">Chưa có sản phẩm phù hợp với bộ lọc này</h3>
           <p class="body-6" style="color: var(--ink-secondary);">Bạn có thể xem lại toàn bộ 4 dòng sản phẩm đang mở bán hoặc để lại nhu cầu để chuyên viên lọc riêng giỏ hàng chuyển nhượng.</p>
           <button type="button" class="btn btn-primary button-sm" id="resetFilterBtn">Hiển thị tất cả sản phẩm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Map Section (MapLibre GL) -->
+    <section class="section reveal-section" id="ban-do">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="heading-3">Bản đồ 3D vị trí &amp; kết nối Thủ Thiêm</h2>
+          <p class="body-3">Xoay góc nhìn 360°, phóng to thu nhỏ mượt mà và khám phá khoảng cách thực tế tới trung tâm Quận 1.</p>
+        </div>
+
+        <div class="map3d-shell">
+          <div class="map3d-toolbar">
+            <div class="map3d-presets" id="map3dPresets" role="group" aria-label="Góc nhìn bản đồ 3D">
+              <button type="button" class="map3d-chip button-sm is-active" data-preset="overview">Toàn cảnh dự án 3D</button>
+              <button type="button" class="map3d-chip button-sm" data-preset="riverfront">Tháp Riverfront (38 tầng)</button>
+              <button type="button" class="map3d-chip button-sm" data-preset="park">Công viên ven sông</button>
+              <button type="button" class="map3d-chip button-sm" data-preset="district1">Quận 1 · 3 phút</button>
+            </div>
+            <div class="map3d-actions">
+              <button type="button" class="map3d-chip map3d-chip-accent button-sm is-active" id="toggle3dBtn">3D</button>
+              <button type="button" class="map3d-chip button-sm" id="toggleOrbitBtn">Tự xoay</button>
+            </div>
+          </div>
+
+          <div class="map3d-canvas-wrap">
+            <div id="map3dCanvas" aria-label="Bản đồ 3D tương tác khu vực Thủ Thiêm"></div>
+          </div>
+
+          <div class="map3d-info-bar">
+            <div>
+              <div class="title-4" id="map3dPlaceTitle">Elite Residence Thủ Thiêm · Phân khu ven sông</div>
+              <div class="body-6" id="map3dPlaceDesc" style="color: var(--ink-secondary);">Tọa lạc tại bán đảo Thủ Thiêm, tầm nhìn trực diện sông Sài Gòn và trung tâm tài chính Quận 1.</div>
+            </div>
+            <div class="map3d-info-meta caption-2 mono-num" style="color: var(--ink-muted);">
+              <span id="map3dStatDist">Quận 1: 3 phút</span>
+              <span>·</span>
+              <span id="map3dStatHeight">2 tháp · 38 tầng</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2141,6 +2310,234 @@
       legalModal.addEventListener('click', (e) => {
         if (e.target === legalModal) closeLegalModal();
       });
+
+      // Interactive 3D Map (MapLibre GL)
+      const mapEl = document.getElementById('map3dCanvas');
+      if (mapEl && typeof maplibregl !== 'undefined') {
+        const mapPresets = {
+          overview: {
+            center: [106.7185, 10.7722],
+            zoom: 15.2,
+            pitch: 58,
+            bearing: -24,
+            title: 'Elite Residence Thủ Thiêm · Phân khu ven sông',
+            desc: 'Tọa lạc tại bán đảo Thủ Thiêm, tầm nhìn trực diện sông Sài Gòn và trung tâm tài chính Quận 1.',
+            dist: 'Quận 1: 3 phút',
+            height: '2 tháp · 38 tầng'
+          },
+          riverfront: {
+            center: [106.7192, 10.7726],
+            zoom: 16.8,
+            pitch: 64,
+            bearing: 25,
+            title: 'Tháp Riverfront A & B (38 tầng)',
+            desc: 'Khối tháp mặt sông với thang máy riêng từng căn, 100% căn hộ sở hữu logia hướng sông Sài Gòn.',
+            dist: 'Mặt tiền sông: 40m',
+            height: 'Cao độ: 145m'
+          },
+          park: {
+            center: [106.7156, 10.7712],
+            zoom: 16.0,
+            pitch: 52,
+            bearing: -40,
+            title: 'Công viên Bờ Sông Thủ Thiêm',
+            desc: 'Không gian chạy bộ, bến du thuyền và mảng xanh công cộng trải dài dọc bờ sông Sài Gòn.',
+            dist: 'Đi bộ: 2 phút',
+            height: 'Cảnh quan ven sông'
+          },
+          district1: {
+            center: [106.7068, 10.7738],
+            zoom: 15.4,
+            pitch: 55,
+            bearing: -60,
+            title: 'Trung tâm Quận 1 · Bến Bạch Đằng',
+            desc: 'Kết nối trực tiếp qua cầu Thủ Thiêm 2 (Ba Son) và hầm sông Sài Gòn chỉ trong 3–5 phút di chuyển.',
+            dist: 'Khoảng cách: 1.4 km',
+            height: 'Di chuyển: 3 phút'
+          }
+        };
+
+        const map = new maplibregl.Map({
+          container: 'map3dCanvas',
+          style: 'https://tiles.openfreemap.org/styles/positron',
+          center: mapPresets.overview.center,
+          zoom: mapPresets.overview.zoom,
+          pitch: mapPresets.overview.pitch,
+          bearing: mapPresets.overview.bearing,
+          antialias: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+        const titleEl = document.getElementById('map3dPlaceTitle');
+        const descEl = document.getElementById('map3dPlaceDesc');
+        const distEl = document.getElementById('map3dStatDist');
+        const heightEl = document.getElementById('map3dStatHeight');
+        const presetBtns = document.querySelectorAll('#map3dPresets .map3d-chip');
+        const toggle3dBtn = document.getElementById('toggle3dBtn');
+        const toggleOrbitBtn = document.getElementById('toggleOrbitBtn');
+
+        let is3dMode = true;
+        let isOrbiting = false;
+        let orbitRaf = null;
+
+        function stopOrbit() {
+          isOrbiting = false;
+          toggleOrbitBtn.classList.remove('is-active');
+          if (orbitRaf) {
+            cancelAnimationFrame(orbitRaf);
+            orbitRaf = null;
+          }
+        }
+
+        function stepOrbit() {
+          if (!isOrbiting) return;
+          map.setBearing((map.getBearing() + 0.18) % 360);
+          orbitRaf = requestAnimationFrame(stepOrbit);
+        }
+
+        function applyPreset(key) {
+          const p = mapPresets[key];
+          if (!p) return;
+          stopOrbit();
+          presetBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.preset === key));
+          titleEl.textContent = p.title;
+          descEl.textContent = p.desc;
+          distEl.textContent = p.dist;
+          heightEl.textContent = p.height;
+          map.flyTo({
+            center: p.center,
+            zoom: p.zoom,
+            pitch: is3dMode ? p.pitch : 0,
+            bearing: is3dMode ? p.bearing : 0,
+            duration: reducedMotion ? 0 : 1200,
+            essential: true
+          });
+        }
+
+        map.on('load', () => {
+          const styleLayers = map.getStyle().layers || [];
+          const labelLayer = styleLayers.find((l) => l.type === 'symbol' && l.layout && l.layout['text-field']);
+          const labelLayerId = labelLayer ? labelLayer.id : undefined;
+
+          // Extrude surrounding OpenFreeMap buildings in 3D
+          if (map.getSource('openmaptiles')) {
+            map.addLayer({
+              id: 'context-buildings-3d',
+              source: 'openmaptiles',
+              'source-layer': 'building',
+              type: 'fill-extrusion',
+              minzoom: 14,
+              paint: {
+                'fill-extrusion-color': '#E5E2DC',
+                'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 18],
+                'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+                'fill-extrusion-opacity': 0.78
+              }
+            }, labelLayerId);
+          }
+
+          // Custom 3D towers for Elite Residence Thủ Thiêm
+          map.addSource('elite-towers', {
+            type: 'geojson',
+            data: {
+              type: 'FeatureCollection',
+              features: [
+                {
+                  type: 'Feature',
+                  properties: { name: 'Khối đế thương mại', height: 22, color: '#C9C3B8' },
+                  geometry: {
+                    type: 'Polygon',
+                    coordinates: [[[106.71855, 10.77205], [106.71985, 10.77205], [106.71985, 10.77310], [106.71855, 10.77310], [106.71855, 10.77205]]]
+                  }
+                },
+                {
+                  type: 'Feature',
+                  properties: { name: 'Tháp Riverfront A', height: 145, color: '#8C6D3F' },
+                  geometry: {
+                    type: 'Polygon',
+                    coordinates: [[[106.71872, 10.77220], [106.71918, 10.77220], [106.71918, 10.77285], [106.71872, 10.77285], [106.71872, 10.77220]]]
+                  }
+                },
+                {
+                  type: 'Feature',
+                  properties: { name: 'Tháp Riverfront B', height: 128, color: '#A58657' },
+                  geometry: {
+                    type: 'Polygon',
+                    coordinates: [[[106.71930, 10.77230], [106.71972, 10.77230], [106.71972, 10.77295], [106.71930, 10.77295], [106.71930, 10.77230]]]
+                  }
+                }
+              ]
+            }
+          });
+
+          map.addLayer({
+            id: 'elite-towers-3d',
+            type: 'fill-extrusion',
+            source: 'elite-towers',
+            paint: {
+              'fill-extrusion-color': ['get', 'color'],
+              'fill-extrusion-height': ['get', 'height'],
+              'fill-extrusion-base': 0,
+              'fill-extrusion-opacity': 0.96
+            }
+          }, labelLayerId);
+
+          // Interactive landmark pins
+          const pins = [
+            { preset: 'riverfront', label: 'Elite Residence Thủ Thiêm', coords: [106.7192, 10.7726], isProject: true },
+            { preset: 'park', label: 'Công viên Bờ Sông', coords: [106.7156, 10.7712], isProject: false },
+            { preset: 'district1', label: 'Cầu Ba Son · Quận 1', coords: [106.7068, 10.7738], isProject: false }
+          ];
+
+          pins.forEach((pin) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'map3d-pin' + (pin.isProject ? ' is-project' : '');
+            btn.innerHTML = `<span class="map3d-pin-dot"></span><span>${pin.label}</span>`;
+            btn.addEventListener('click', () => applyPreset(pin.preset));
+            new maplibregl.Marker({ element: btn, anchor: 'bottom' })
+              .setLngLat(pin.coords)
+              .addTo(map);
+          });
+        });
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+        });
+
+        toggle3dBtn.addEventListener('click', () => {
+          is3dMode = !is3dMode;
+          toggle3dBtn.classList.toggle('is-active', is3dMode);
+          toggle3dBtn.textContent = is3dMode ? '3D' : '2D';
+          if (!is3dMode) stopOrbit();
+          map.easeTo({
+            pitch: is3dMode ? 58 : 0,
+            bearing: is3dMode ? -24 : 0,
+            duration: reducedMotion ? 0 : 700
+          });
+        });
+
+        toggleOrbitBtn.addEventListener('click', () => {
+          if (reducedMotion) return;
+          if (isOrbiting) {
+            stopOrbit();
+          } else {
+            if (!is3dMode) {
+              is3dMode = true;
+              toggle3dBtn.classList.add('is-active');
+              toggle3dBtn.textContent = '3D';
+              map.easeTo({ pitch: 58, duration: 500 });
+            }
+            isOrbiting = true;
+            toggleOrbitBtn.classList.add('is-active');
+            stepOrbit();
+          }
+        });
+
+        map.on('mousedown', stopOrbit);
+        map.on('touchstart', stopOrbit);
+      }
     })();
   </script>
 </body>
