@@ -3,2017 +3,1323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PAT ACADEMY - Học Viện Đào Tạo Kỹ Năng Số &amp; Công Nghệ Thực Chiến Chuẩn Doanh Nghiệp</title>
+  <title>PAT Academy | Học Viện Đào Tạo Kỹ Năng Số Thực Chiến</title>
+  <meta name="description" content="Học viện PAT Academy đào tạo Lập trình Web Fullstack, Thiết kế UI/UX, Digital Marketing và IELTS học thuật cùng giảng viên đang làm nghề.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PAT Academy | Học Viện Đào Tạo Kỹ Năng Số Thực Chiến">
+  <meta property="og:description" content="Khám phá lộ trình 4 chuyên ngành, giáo trình chi tiết từng chặng và định hướng ngành học phù hợp với bạn.">
+  <meta property="og:image" content="image/hero-student.webp">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "PAT Academy",
+      "telephone": "+84387637982",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "88 Cầu Giấy",
+        "addressLocality": "Hà Nội",
+        "addressCountry": "VN"
+      }
+    }
+  </script>
   <style>
     :root {
-      --bg-canvas: #F4F6FB;
+      --bg-paper: #F8F7F4;
+      --bg-surface: #EFECE6;
       --bg-white: #FFFFFF;
-      --bento-lavender: #EEF2FF;
-      --bento-mint: #ECFDF5;
-      --bento-amber: #FFFBEB;
-      --bento-sky: #E0F2FE;
-      --bento-rose: #FFF1F2;
+      --ink-primary: #111827;
+      --ink-muted: #4B5563;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --border-hairline: rgba(17, 24, 39, 0.12);
+      --border-strong: rgba(17, 24, 39, 0.24);
+      --danger: #B42318;
 
-      --brand-indigo: #4F46E5;
-      --brand-blue: #2563EB;
-      --pop-orange: #FF5722;
-      --pop-yellow: #FACC15;
-      --pop-emerald: #10B981;
-      --pop-purple: #7C3AED;
-
-      --text-ink: #0F172A;
-      --text-slate: #334155;
-      --text-muted: #475569;
-
-      --border-ink: 2px solid #0F172A;
-      --border-thick: 3px solid #0F172A;
-      --shadow-sm: 3px 3px 0px #0F172A;
-      --shadow-md: 5px 5px 0px #0F172A;
-      --shadow-lg: 8px 8px 0px #0F172A;
-      --shadow-indigo: 6px 6px 0px #4F46E5;
-      --shadow-orange: 6px 6px 0px #FF5722;
-
-      --font-display: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
+      --font-display: 'Bricolage Grotesque', sans-serif;
       --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+
+      --text-heading: clamp(1.5rem, 2.5vw, 2.125rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1200px;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-    html, body {
-      overflow-x: hidden;
-      max-width: 100vw;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    body {
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(#CBD5E1 1.35px, transparent 1.35px);
-      background-size: 24px 24px;
-      color: var(--text-ink);
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
       font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-size: var(--text-body);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* TOP NOTIFICATION BAR */
-    .top-bar {
-      background: var(--text-ink);
-      border-bottom: var(--border-ink);
-      padding: 10px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      color: #F8FAFC;
-      z-index: 100;
-      position: relative;
-    }
-    .top-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .top-badge-hot {
-      background: var(--pop-orange);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 6px;
-      border: 1.5px solid #FFFFFF;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      box-shadow: 2px 2px 0px var(--pop-yellow);
-    }
-    .top-bar-left strong {
-      color: var(--pop-yellow);
-      font-weight: 800;
-    }
-    .top-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .hotline-link {
-      color: #FFFFFF;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-    .hotline-link strong {
-      font-family: var(--font-mono);
-      color: var(--pop-yellow);
-      background: rgba(255, 255, 255, 0.12);
-      padding: 2px 8px;
-      border-radius: 6px;
+    img, svg {
+      display: block;
+      max-width: 100%;
     }
 
-    /* MAIN NAVBAR */
-    .navbar {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: var(--border-ink);
-      padding: 14px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 90;
-      gap: 24px;
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    a {
+      color: inherit;
       text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background-color: rgba(248, 247, 244, 0.88);
+      border-bottom: 1px solid transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(248, 247, 244, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
       flex-shrink: 0;
     }
-    .logo-emblem {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--pop-yellow);
-      border: var(--border-ink);
-      display: grid;
-      place-items: center;
-      color: var(--text-ink);
-      font-weight: 900;
-      font-size: 1.45rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s;
-    }
-    .brand-logo:hover .logo-emblem {
-      transform: rotate(-6deg) scale(1.05);
-    }
-    .brand-text h1 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      color: var(--text-ink);
-      line-height: 1.1;
-    }
-    .brand-text p {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.8px;
-      color: var(--brand-indigo);
-      text-transform: uppercase;
-      font-weight: 800;
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 28px;
       list-style: none;
-      background: var(--bg-canvas);
-      padding: 5px;
-      border-radius: 12px;
-      border: var(--border-ink);
     }
+
     .nav-links a {
-      color: var(--text-ink);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 8px;
-      transition: all 0.15s;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
       white-space: nowrap;
-    }
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: var(--brand-indigo);
-      color: #FFFFFF;
+      transition: color 180ms var(--ease-out);
     }
 
-    /* NEO-POP BUTTONS */
-    .btn-brand {
-      background: var(--brand-indigo);
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background-color: var(--ink-primary);
       color: #FFFFFF;
-      padding: 11px 24px;
-      border-radius: 12px;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: var(--border-ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
       white-space: nowrap;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.18s ease;
-    }
-    .btn-brand:hover {
-      background: var(--brand-blue);
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow-md);
-    }
-    .btn-brand:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px #0F172A;
+      transition: background-color 180ms var(--ease-out);
     }
 
-    .btn-gold-pill {
-      background: var(--pop-yellow);
-      color: var(--text-ink);
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: var(--border-ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.18s ease;
-    }
-    .btn-gold-pill:hover {
-      background: #FDE047;
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow-md);
+    .header-cta:hover {
+      background-color: var(--accent);
     }
 
-    /* HERO SECTION - BENTO GRID SHOWCASE */
-    .hero {
-      position: relative;
-      padding: 64px 48px 90px;
-      border-bottom: var(--border-ink);
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(238, 242, 255, 0.7) 0%, rgba(244, 246, 251, 0.3) 100%);
-    }
-    .hero-bento-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: stretch;
-    }
-    .hero-content {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 24px;
-      padding: 42px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--pop-yellow);
-      border: var(--border-ink);
-      color: var(--text-ink);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      width: fit-content;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
-      line-height: 1.15;
-      color: var(--text-ink);
-      font-weight: 900;
-      letter-spacing: -1px;
-      margin-bottom: 18px;
-    }
-    .hero-title span {
-      color: var(--brand-indigo);
-      display: inline-block;
-      background: var(--bento-lavender);
-      padding: 2px 12px;
-      border-radius: 10px;
-      border: var(--border-ink);
-      box-shadow: 4px 4px 0px var(--pop-orange);
-      margin-top: 8px;
-    }
-    .hero-desc {
-      color: var(--text-slate);
-      font-size: 1.02rem;
-      font-weight: 500;
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
-
-    /* COUNTDOWN BANNER */
-    .countdown-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      background: var(--bento-amber);
-      border: var(--border-ink);
-      padding: 14px 20px;
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .countdown-label {
-      font-size: 0.84rem;
-      color: var(--text-ink);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .timer-units {
-      display: flex;
-      gap: 8px;
-    }
-    .timer-box {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      padding: 6px 10px;
-      border-radius: 10px;
-      text-align: center;
-      min-width: 52px;
-      box-shadow: 2px 2px 0px #0F172A;
-    }
-    .timer-box strong {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--pop-orange);
-      display: block;
-      line-height: 1.1;
-    }
-    .timer-box small {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 700;
-      color: var(--text-ink);
-      text-transform: uppercase;
-    }
-
-    /* RIGHT COLUMN BENTO SHOWCASE */
-    .hero-bento-right {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr auto;
-      gap: 18px;
-    }
-    .bento-Visual-main {
-      grid-column: 1 / -1;
-      background: var(--bento-lavender);
-      border: var(--border-ink);
-      border-radius: 24px;
-      overflow: hidden;
-      position: relative;
-      min-height: 310px;
-      box-shadow: var(--shadow-lg);
-    }
-    .bento-Visual-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .bento-sticker-top {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--text-ink);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .bento-sticker-bottom {
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
-      background: var(--pop-emerald);
-      border: var(--border-ink);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      box-shadow: var(--shadow-sm);
-    }
-    .bento-mini-tile {
-      border: var(--border-ink);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s;
-    }
-    .bento-mini-tile:hover {
-      transform: translate(-2px, -2px);
-    }
-    .bento-mini-tile.tile-mint {
-      background: var(--bento-mint);
-    }
-    .bento-mini-tile.tile-orange {
-      background: #FFF7ED;
-    }
-    .bento-mini-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1.5px solid var(--text-ink);
-      width: fit-content;
-      margin-bottom: 10px;
-      background: var(--bg-white);
-    }
-    .bento-mini-tile h5 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-ink);
-      margin-bottom: 4px;
-    }
-    .bento-mini-tile p {
-      font-size: 0.8rem;
-      color: var(--text-slate);
-      font-weight: 500;
-    }
-
-    /* 4 TRUST NUMBERS - BENTO STATS BAR */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      max-width: 1240px;
-      margin: -38px auto 60px;
-      padding: 0 48px;
-      position: relative;
-      z-index: 30;
-    }
-    .stat-card {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 20px;
-      padding: 22px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: var(--shadow-md);
-      transition: all 0.2s ease;
-    }
-    .stat-card:nth-child(1) { background: var(--bento-lavender); }
-    .stat-card:nth-child(2) { background: var(--bento-mint); }
-    .stat-card:nth-child(3) { background: var(--bento-amber); }
-    .stat-card:nth-child(4) { background: var(--bento-sky); }
-    .stat-card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: var(--shadow-lg);
-    }
-    .stat-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--bg-white);
-      border: var(--border-ink);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
-    }
-    .stat-text h4 {
-      font-family: var(--font-mono);
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text-ink);
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-    .stat-text p {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-slate);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    /* SECTION STYLES */
-    .section-wrap {
-      padding: 76px 48px;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 46px;
-    }
-    .section-tag {
-      background: var(--pop-yellow);
-      color: var(--text-ink);
-      border: var(--border-ink);
-      box-shadow: var(--shadow-sm);
-      border-radius: 8px;
-      padding: 4px 14px;
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-      display: inline-block;
-    }
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3vw, 2.5rem);
-      font-weight: 900;
-      letter-spacing: -0.6px;
-      color: var(--text-ink);
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-    .section-desc {
-      color: var(--text-slate);
-      font-size: 0.98rem;
-      font-weight: 500;
-    }
-
-    /* SECTION 1: CÁC KHÓA HỌC MŨI NHỌN (COURSES GRID & FILTER) */
-    .course-filter-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-    .course-tab-btn {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      color: var(--text-ink);
-      padding: 10px 22px;
-      border-radius: 12px;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.18s ease;
-    }
-    .course-tab-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow-md);
-      background: var(--bento-lavender);
-    }
-    .course-tab-btn.active {
-      background: var(--brand-indigo);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-md);
-    }
-
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-    .course-card {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-md);
-      transition: all 0.22s ease;
-      position: relative;
-    }
-    .course-card::before {
-      content: "";
-      display: block;
-      height: 8px;
-      width: 100%;
-      background: var(--brand-indigo);
-      border-bottom: var(--border-ink);
-    }
-    .course-card[data-cat="marketing"]::before { background: var(--pop-orange); }
-    .course-card[data-cat="design"]::before { background: var(--pop-purple); }
-    .course-card[data-cat="english"]::before { background: var(--pop-emerald); }
-
-    .course-card:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: var(--shadow-lg);
-    }
-    .course-img-wrap {
-      width: 100%;
-      height: 190px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: var(--border-ink);
-    }
-    .course-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .course-card:hover .course-img-wrap img {
-      transform: scale(1.06);
-    }
-    .course-badge-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--bg-white);
-      border: var(--border-ink);
-      color: var(--text-ink);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      box-shadow: 2px 2px 0px #0F172A;
-    }
-    .course-discount-pill {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--pop-orange);
-      border: var(--border-ink);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      box-shadow: 2px 2px 0px #0F172A;
-    }
-    .course-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .course-meta {
-      display: flex;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-slate);
-      margin-bottom: 10px;
-    }
-    .course-meta span {
-      background: var(--bg-canvas);
-      border: 1.5px solid #CBD5E1;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .course-title {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      color: var(--text-ink);
-      font-weight: 800;
-      margin-bottom: 10px;
-      line-height: 1.35;
-      flex: 1;
-    }
-    .course-outcome {
-      font-size: 0.83rem;
-      color: var(--text-slate);
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-    .course-salary {
-      background: var(--bento-mint);
-      border: var(--border-ink);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-ink);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 2px 2px 0px #0F172A;
-    }
-    .course-salary strong {
-      color: #047857;
-      font-weight: 800;
-    }
-    .course-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 2px dashed #CBD5E1;
-      padding-top: 14px;
-      margin-top: auto;
-    }
-    .course-price-box span:first-child {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: #64748B;
-      text-decoration: line-through;
-      display: block;
-    }
-    .course-price-box span:last-child {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--pop-orange);
-    }
-
-    /* SECTION 2: 4 CHẶNG ĐÀO TẠO THỰC CHIẾN (CAREER TIMELINE BENTO) */
-    .roadmap-section {
-      background: var(--bento-lavender);
-      border-top: var(--border-ink);
-      border-bottom: var(--border-ink);
-      padding: 84px 48px;
-    }
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      max-width: 1240px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .roadmap-card {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 22px;
-      padding: 28px 22px;
-      position: relative;
-      box-shadow: var(--shadow-md);
-      transition: all 0.2s ease;
-    }
-    .roadmap-card:nth-child(2) { background: var(--bento-amber); }
-    .roadmap-card:nth-child(3) { background: var(--bento-mint); }
-    .roadmap-card:nth-child(4) { background: var(--bento-sky); }
-    .roadmap-card:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: var(--shadow-lg);
-    }
-    .stage-step {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--brand-indigo);
-      border: var(--border-ink);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      font-size: 1.15rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .stage-duration {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-ink);
-      background: var(--bg-white);
-      border: 1.5px solid var(--text-ink);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .stage-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      color: var(--text-ink);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .stage-desc {
-      font-size: 0.86rem;
-      color: var(--text-slate);
-      line-height: 1.6;
-      font-weight: 500;
-    }
-
-    /* SECTION 3: TRẮC NGHIỆM CHỌN NGHỀ NGHIỆP AI QUIZ (GAMIFIED CHALLENGE) */
-    .quiz-card {
-      max-width: 1020px;
-      margin: 0 auto;
-      background: var(--bg-white);
-      border: var(--border-thick);
-      border-radius: 28px;
-      padding: 44px 48px;
-      box-shadow: var(--shadow-indigo);
-      position: relative;
-      overflow: hidden;
-    }
-    .quiz-card::before {
-      content: "AI CAREER MATCHER v2.6 // INTERACTIVE CHALLENGE";
-      display: block;
-      background: var(--text-ink);
-      color: var(--pop-yellow);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 10px 24px;
-      margin: -44px -48px 34px -48px;
-      border-bottom: var(--border-ink);
-    }
-    .quiz-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 30px;
-    }
-    .quiz-field {
-      background: var(--bg-canvas);
-      border: var(--border-ink);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .quiz-field label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--brand-indigo);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    .quiz-field select {
-      width: 100%;
-      background: var(--bg-white);
-      border: var(--border-ink);
-      padding: 12px 14px;
-      border-radius: 10px;
-      color: var(--text-ink);
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.88rem;
-      outline: none;
-      cursor: pointer;
-      transition: box-shadow 0.2s;
-    }
-    .quiz-field select:focus {
-      box-shadow: 3px 3px 0px var(--brand-indigo);
-    }
-    .quiz-result-box {
+    .menu-toggle {
       display: none;
-      background: var(--bento-amber);
-      border: var(--border-ink);
-      border-radius: 20px;
-      padding: 26px;
-      margin-top: 28px;
-      box-shadow: var(--shadow-md);
-      animation: fadeIn 0.35s ease;
-    }
-    .quiz-result-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      background: var(--pop-orange);
-      color: #FFFFFF;
-      border: 1.5px solid var(--text-ink);
-      padding: 3px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .quiz-res-title {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--text-ink);
-      margin-bottom: 6px;
-    }
-    .quiz-res-desc {
-      font-size: 0.9rem;
-      color: var(--text-slate);
-      font-weight: 500;
-      line-height: 1.55;
-      margin-bottom: 14px;
-    }
-    .quiz-scholar-pill {
-      background: var(--bento-mint);
-      border: 1.5px solid var(--text-ink);
-      color: #047857;
-      font-family: var(--font-mono);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-
-    /* SECTION 4: GÓC CỰU HỌC VIÊN THÀNH CÔNG */
-    .alumni-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-    .alumni-card {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 22px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-md);
-      transition: transform 0.2s ease;
-    }
-    .alumni-card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: var(--shadow-lg);
-    }
-    .alumni-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 2px dashed #E2E8F0;
-    }
-    .alumni-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: var(--border-ink);
-      box-shadow: 2px 2px 0px #0F172A;
-    }
-    .alumni-info h4 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-ink);
-    }
-    .alumni-info p {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--brand-indigo);
-    }
-    .alumni-quote {
-      font-size: 0.9rem;
-      color: var(--text-slate);
-      line-height: 1.65;
-      font-style: italic;
-      flex: 1;
-      margin-bottom: 18px;
-    }
-    .alumni-salary-badge {
-      background: var(--bento-mint);
-      border: var(--border-ink);
-      padding: 7px 14px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #047857;
-      width: fit-content;
-      box-shadow: 2px 2px 0px #0F172A;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    /* SECTION 5: ĐĂNG KÝ HỌC BỔNG */
-    .scholarship-section {
-      padding: 80px 48px;
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .scholarship-info {
-      background: var(--bento-amber);
-      border: var(--border-ink);
-      border-radius: 26px;
-      padding: 40px;
-      box-shadow: var(--shadow-lg);
-    }
-    .scholarship-heading {
-      font-family: var(--font-display);
-      font-size: 2.2rem;
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--text-ink);
-      margin-bottom: 16px;
-    }
-    .scholarship-heading span {
-      display: inline-block;
-      background: var(--pop-orange);
-      color: #FFFFFF;
-      padding: 2px 12px;
-      border-radius: 10px;
-      border: var(--border-ink);
-      box-shadow: 3px 3px 0px #0F172A;
-      margin-top: 6px;
-    }
-    .perk-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-    .perk-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-ink);
-      background: var(--bg-white);
-      border: var(--border-ink);
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: 2px 2px 0px #0F172A;
-    }
-    .perk-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--pop-emerald);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      border: 1.5px solid var(--text-ink);
-    }
-    .hotline-bento-box {
-      background: var(--bg-white);
-      border: var(--border-ink);
-      border-radius: 16px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .scholarship-card {
-      background: var(--bg-white);
-      border: var(--border-thick);
-      border-radius: 26px;
-      padding: 40px;
-      box-shadow: var(--shadow-lg);
-    }
-    .form-group-edu {
-      margin-bottom: 18px;
-    }
-    .form-group-edu label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--text-ink);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .form-group-edu input,
-    .form-group-edu select {
-      width: 100%;
-      background: var(--bg-canvas);
-      border: var(--border-ink);
-      padding: 13px 15px;
-      border-radius: 12px;
-      color: var(--text-ink);
-      font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: 0.92rem;
-      outline: none;
-      transition: all 0.2s;
-    }
-    .form-group-edu input::placeholder {
-      color: #64748B;
-    }
-    .form-group-edu input:focus,
-    .form-group-edu select:focus {
-      background: var(--bg-white);
-      border-color: var(--brand-indigo);
-      box-shadow: 4px 4px 0px var(--brand-indigo);
+    @media (max-width: 820px) {
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
     }
 
-    /* FOOTER CHUẨN ĐỒNG BỘ PAT TECH */
-    .footer {
-      background: var(--bg-white);
-      border-top: var(--border-thick);
-      padding: 70px 48px 34px;
-    }
-    .footer-grid {
-      max-width: 1240px;
-      margin: 0 auto 50px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-      gap: 40px;
-    }
-    .footer-col h4 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-ink);
-      margin-bottom: 18px;
-      display: inline-block;
-      background: var(--pop-yellow);
-      padding: 2px 10px;
-      border-radius: 6px;
-      border: 1.5px solid var(--text-ink);
-    }
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .footer-links a {
-      color: var(--text-slate);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover {
-      color: var(--brand-indigo);
-      text-decoration: underline;
-    }
-    .footer-bottom {
-      max-width: 1240px;
-      margin: 0 auto;
-      border-top: 2px dashed #CBD5E1;
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-slate);
-    }
-
-    /* MODAL POPUP */
-    .modal-overlay {
+    .mobile-nav {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(6px);
-      z-index: 1000;
-      display: none;
-      place-items: center;
-      padding: 20px;
+      z-index: 95;
+      background-color: var(--bg-paper);
+      padding: 24px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
     }
-    .modal-overlay.open {
-      display: grid;
+
+    .mobile-nav.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
     }
-    .scholar-modal {
-      background: var(--bg-white);
-      border: var(--border-thick);
-      border-radius: 26px;
-      max-width: 520px;
-      width: 100%;
-      padding: 38px;
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      margin: 40px 0 auto;
+    }
+
+    .mobile-nav-list a {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Hero: Centered monumental headline + wide visual stage */
+    .hero {
+      padding: 124px 0 80px;
+      background-color: var(--bg-paper);
+    }
+
+    .hero-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      box-shadow: 10px 10px 0px var(--pop-yellow);
-      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto 48px;
     }
-    .scholar-ticket {
-      background: var(--bento-lavender);
-      border: 2px dashed var(--brand-indigo);
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.85rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 52ch;
+      line-height: 1.65;
+    }
+
+    .hero-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 540px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .hero-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 104px 0 56px;
+      }
+      .hero-head {
+        margin-bottom: 32px;
+      }
+      .hero-stage {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* Curriculum Explorer */
+    .curriculum-section {
+      padding: 96px 0;
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+      max-width: 640px;
+    }
+
+    .track-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      padding: 5px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 40px;
+    }
+
+    .track-tab {
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .track-tab.is-active {
+      background-color: var(--bg-white);
+      color: var(--ink-primary);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
+    }
+
+    .track-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .track-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .track-photo {
+      aspect-ratio: 4 / 3;
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 24px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .track-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .track-meta-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .track-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: var(--text-sm);
+    }
+
+    .track-meta-row span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .track-meta-row strong {
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    .track-detail-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .track-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .track-desc {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+
+    .syllabus-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .syllabus-item {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .syllabus-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border: none;
+      background: transparent;
       text-align: left;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
     }
 
-    @keyframes popIn {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .syllabus-trigger svg {
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 200ms var(--ease-out);
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 1200px) {
-      .nav-links { display: none; }
-      .navbar { padding: 12px 20px; gap: 14px; }
+    .syllabus-item.is-open .syllabus-trigger svg {
+      transform: rotate(45deg);
+      color: var(--accent);
     }
-    @media (max-width: 1024px) {
-      .hero-bento-container { grid-template-columns: minmax(0, 1fr); }
-      .stats-grid, .courses-grid, .roadmap-grid, .alumni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .scholarship-section, .quiz-grid { grid-template-columns: minmax(0, 1fr); }
-      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .syllabus-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms var(--ease-out);
     }
-    @media (max-width: 768px) {
-      .top-bar { display: none; }
-      .navbar { padding: 12px 16px; gap: 10px; }
-      .nav-links { display: none; }
-      .logo-emblem { width: 38px; height: 38px; font-size: 1.2rem; }
-      .brand-text h1 { font-size: 1.15rem; }
-      .brand-text p { display: none; }
-      .navbar .btn-brand { padding: 8px 14px; font-size: 0.78rem; }
-      .hero { padding: 32px 16px 48px; }
-      .hero-content { padding: 24px 16px; }
-      .countdown-card { padding: 12px 14px; width: 100%; justify-content: center; }
-      .timer-units { width: 100%; justify-content: space-between; }
-      .timer-box { flex: 1; min-width: 0; padding: 6px 4px; }
-      .hero-cta-group, .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-cta-group .btn-brand, .hero-cta-group .btn-outline,
-      .hero-actions .btn-brand, .hero-actions .btn-gold-pill { width: 100%; justify-content: center; white-space: normal; text-align: center; }
-      .hero-bento-container > *,
-      .scholarship-section > *,
-      .quiz-grid > *,
-      .hero-bento-right > *,
-      .stats-grid > *,
-      .courses-grid > *,
-      .roadmap-grid > *,
-      .alumni-grid > *,
-      .footer-grid > * {
-        min-width: 0;
-        max-width: 100%;
+
+    .syllabus-item.is-open .syllabus-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .syllabus-panel-inner {
+      overflow: hidden;
+    }
+
+    .syllabus-panel-inner p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      padding-bottom: 16px;
+      max-width: 58ch;
+    }
+
+    @media (max-width: 900px) {
+      .curriculum-section {
+        padding: 64px 0;
       }
-      .quiz-card .btn-brand,
-      .scholarship-card .btn-brand,
-      .scholarship-info .btn-brand,
-      .scholar-modal .btn-brand {
-        white-space: normal;
-        text-align: center;
-        justify-content: center;
-        max-width: 100%;
-        line-height: 1.35;
-        padding: 12px 16px !important;
+      .track-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .hero-bento-right { grid-template-columns: minmax(0, 1fr); }
-      .bento-Visual-main { min-height: 240px; }
-      .bento-sticker-top, .bento-sticker-bottom { font-size: 0.68rem; padding: 6px 10px; max-width: calc(100% - 20px); }
-      .bento-sticker-top { left: 10px; right: auto; }
-      .bento-sticker-bottom { left: auto; right: 10px; }
-      .stats-grid { grid-template-columns: minmax(0, 1fr); padding: 0 16px; margin-top: 20px; margin-bottom: 40px; }
-      .section-wrap, .roadmap-section, .scholarship-section, .footer { padding: 48px 16px; }
-      .quiz-card { padding: 36px 16px 20px; }
-      .quiz-card::before { margin: -36px -16px 24px -16px; padding: 10px 16px; font-size: 0.68rem; }
-      .scholarship-info, .scholarship-card, .scholar-modal { padding: 24px 16px; }
-      .courses-grid, .roadmap-grid, .alumni-grid { grid-template-columns: minmax(0, 1fr); }
-      .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .track-panel {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
     }
-    @media (max-width: 600px) {
-      .navbar { padding: 10px 12px; gap: 8px; }
-      .brand-logo { min-width: 0; flex: 1; gap: 8px; }
-      .logo-emblem { width: 34px; height: 34px; font-size: 1rem; flex-shrink: 0; }
-      .brand-text { min-width: 0; }
-      .brand-text h1 { font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .brand-text p { display: none; }
-      .navbar .btn-brand { padding: 8px 10px; font-size: 0.72rem; white-space: nowrap; flex-shrink: 0; }
+
+    /* Career Path Finder */
+    .finder-section {
+      padding: 96px 0;
+      background-color: var(--bg-paper);
+    }
+
+    .finder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .finder-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .finder-q {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .finder-q legend {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-white);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .radio-row input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    .radio-row.is-active {
+      border-color: var(--accent);
+      background-color: rgba(29, 78, 216, 0.05);
+      font-weight: 600;
+    }
+
+    .finder-result {
+      background-color: var(--ink-primary);
+      color: #F8F7F4;
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .finder-result h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .finder-result p {
+      font-size: var(--text-body);
+      color: rgba(248, 247, 244, 0.84);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 900px) {
+      .finder-section {
+        padding: 64px 0;
+      }
+      .finder-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .finder-result {
+        position: static;
+      }
+    }
+
+    /* Mentors & Alumni */
+    .mentors-section {
+      padding: 96px 0;
+      background-color: var(--bg-surface);
+    }
+
+    .mentors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .mentor-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mentor-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--bg-white);
+    }
+
+    .mentor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .mentor-card h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .mentor-card p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 820px) {
+      .mentors-section {
+        padding: 64px 0;
+      }
+      .mentors-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    /* Admission Form */
+    .admission-section {
+      padding: 96px 0;
+      background-color: var(--bg-paper);
+    }
+
+    .admission-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .admission-form {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-paper);
+      font-size: var(--text-sm);
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .admission-error {
+      font-size: var(--text-sm);
+      color: var(--danger);
+      min-height: 20px;
+    }
+
+    .admission-slip {
+      display: none;
+      background-color: rgba(29, 78, 216, 0.06);
+      border: 1px solid rgba(29, 78, 216, 0.25);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: var(--text-sm);
+      color: var(--ink-primary);
+      line-height: 1.6;
+    }
+
+    .admission-slip.is-visible {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .admission-section {
+        padding: 64px 0;
+      }
+      .admission-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .admission-form {
+        padding: 24px;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 48px 0 36px;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="any">
 </head>
 <body>
-
-  <!-- TOP NOTIFICATION BAR -->
-  <div class="top-bar">
-    <div class="top-bar-left">
-      <span class="top-badge-hot">Đang Tuyển Sinh K38</span>
-      <span>Học bổng Tài Năng <strong>Giảm 50% Học Phí</strong> chỉ còn <strong>12 suất</strong> đợt này!</span>
-    </div>
-    <div class="top-bar-right">
-      <a href="tel:18006936" class="hotline-link">
-        <span>📞 Hotline Tuyển Sinh:</span>
-        <strong>1800 6936</strong> (Miễn cước 24/7)
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 14 5l11 5.5L14 16 3 10.5Z"/>
+          <path d="M7 13v6.2c2 1.8 4.4 2.8 7 2.8s5-1 7-2.8V13"/>
+        </svg>
+        <span>PAT Academy</span>
       </a>
-      <a href="#scholarship" class="btn-gold-pill" style="padding: 5px 14px; font-size: 0.76rem;">Nhận Học Bổng</a>
+
+      <ul class="nav-links">
+        <li><a href="#lo-trinh">Lộ trình học</a></li>
+        <li><a href="#chon-nganh">Định hướng ngành</a></li>
+        <li><a href="#giang-vien">Giảng viên</a></li>
+        <li><a href="#dang-ky">Tuyển sinh</a></li>
+      </ul>
+
+      <a href="#dang-ky" class="header-cta">Đăng ký tư vấn</a>
+
+      <button type="button" class="menu-toggle" id="openMenuBtn" aria-label="Mở menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16"/>
+          <path d="M4 17h16"/>
+        </svg>
+      </button>
     </div>
-  </div>
+  </header>
 
-  <!-- MAIN NAVBAR -->
-  <nav class="navbar">
-    <a href="#" class="brand-logo">
-      <div class="logo-emblem">🎓</div>
-      <div class="brand-text">
-        <h1>PAT ACADEMY</h1>
-        <p>Học Viện Kỹ Năng Số &amp; Công Nghệ Thực Chiến</p>
-      </div>
-    </a>
-
-    <ul class="nav-links">
-      <li><a href="#hero" class="active">Trang Chủ</a></li>
-      <li><a href="#courses">Khóa Học Mũi Nhọn</a></li>
-      <li><a href="#roadmap">Lộ Trình Đào Tạo</a></li>
-      <li><a href="#quiz">Định Hướng Nghề Nghiệp</a></li>
-      <li><a href="#alumni">Cựu Học Viên</a></li>
-      <li><a href="#scholarship">Nhận Học Bổng</a></li>
-    </ul>
-
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <a href="#scholarship" class="btn-brand">
-        <span>🚀</span>
-        <span>Đăng Ký Học Thử</span>
-      </a>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Điều hướng di động">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="brand-link">PAT Academy</span>
+      <button type="button" class="menu-toggle" style="display: inline-flex;" id="closeMenuBtn" aria-label="Đóng menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
     </div>
+    <div class="mobile-nav-list">
+      <a href="#lo-trinh">Lộ trình đào tạo</a>
+      <a href="#chon-nganh">Định hướng ngành học</a>
+      <a href="#giang-vien">Đội ngũ giảng viên</a>
+      <a href="#dang-ky">Đăng ký tư vấn</a>
+    </div>
+    <div style="font-size: var(--text-sm); color: var(--ink-muted);">88 Cầu Giấy, Hà Nội · Hotline 0387.637.982</div>
   </nav>
 
-  <!-- HERO SECTION - BENTO GRID -->
-  <section class="hero" id="hero">
-    <div class="hero-bento-container">
-      <!-- Left Main Bento Tile -->
-      <div class="hero-content">
-        <div>
-          <div class="hero-eyebrow">
-            <span>⚡</span>
-            <span>Cam Kết Việc Làm Bằng Hợp Đồng Pháp Lý</span>
-          </div>
-          <h2 class="hero-title">
-            Đào Tạo Thực Chiến
-            <span>Bứt Phá Thu Nhập Cùng Công Nghệ</span>
-          </h2>
-          <p class="hero-desc">
-            Học trực tiếp cùng các chuyên gia Tech Lead &amp; Giám đốc dự án từ các tập đoàn lớn. Thực chiến 100% trên đồ án thực tế của doanh nghiệp, cam kết giới thiệu việc làm mức lương từ 12 - 25 Triệu ngay khi tốt nghiệp.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#courses" class="btn-brand" style="padding: 13px 28px;">
-              <span>🎯</span>
-              <span>Khám Phá Khóa Học</span>
-            </a>
-            <a href="#quiz" class="btn-gold-pill" style="padding: 13px 24px;">
-              <span>🕹️ Trắc Nghiệm Nghề Nghiệp AI</span>
-            </a>
-          </div>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <h1 class="hero-title">Học kỹ năng số thực chiến cùng người làm nghề</h1>
+          <p class="hero-sub">Lớp học quy mô nhỏ, làm dự án thật ngay từ tuần thứ hai để bạn có hồ sơ năng lực vững vàng khi ứng tuyển.</p>
+          <a href="#lo-trinh" class="btn-primary">
+            <span>Xem lộ trình đào tạo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
         </div>
 
-        <!-- COUNTDOWN TIMER -->
-        <div class="countdown-card">
-          <span class="countdown-label">⏳ Ưu Đãi Tuyển Sinh Đợt 1 Còn:</span>
-          <div class="timer-units">
-            <div class="timer-box">
-              <strong id="timerDays">02</strong>
-              <small>Ngày</small>
+        <div class="hero-stage">
+          <img src="image/hero-student.webp" alt="Học viên PAT Academy thảo luận dự án thực tế tại lớp học">
+        </div>
+      </div>
+    </section>
+
+    <section class="curriculum-section" id="lo-trinh">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Khám phá giáo trình bốn chuyên ngành trọng điểm</h2>
+          <p class="section-lead">Chuyển đổi giữa từng chuyên ngành để xem thời lượng, lịch học hằng tuần, dự án tốt nghiệp và nội dung chi tiết từng học phần.</p>
+        </div>
+
+        <div class="track-tabs" role="tablist" aria-label="Chọn chuyên ngành đào tạo">
+          <button type="button" class="track-tab is-active" role="tab" aria-selected="true" data-track="coding">Lập trình Web Fullstack</button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="design">Thiết kế UI/UX</button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="marketing">Digital Marketing</button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="ielts">IELTS Học thuật</button>
+        </div>
+
+        <div class="track-panel">
+          <div class="track-media-col">
+            <div class="track-photo">
+              <img id="trackImage" src="image/coding-course.webp" alt="Khóa học Lập trình Web Fullstack tại PAT Academy" loading="lazy">
             </div>
-            <div class="timer-box">
-              <strong id="timerHours">14</strong>
-              <small>Giờ</small>
+            <div class="track-meta-list">
+              <div class="track-meta-row">
+                <span>Thời lượng đào tạo</span>
+                <strong id="trackDuration" class="tabular">6 tháng (72 buổi thực hành)</strong>
+              </div>
+              <div class="track-meta-row">
+                <span>Lịch học mỗi tuần</span>
+                <strong id="trackSchedule">Tối 2, 4, 6 hoặc cuối tuần</strong>
+              </div>
+              <div class="track-meta-row">
+                <span>Dự án tốt nghiệp</span>
+                <strong id="trackCapstone">Nền tảng đặt hàng trực tuyến hoàn chỉnh</strong>
+              </div>
             </div>
-            <div class="timer-box">
-              <strong id="timerMins">38</strong>
-              <small>Phút</small>
-            </div>
-            <div class="timer-box">
-              <strong id="timerSecs">45</strong>
-              <small>Giây</small>
-            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Right Modular Bento Tiles -->
-      <div class="hero-bento-right">
-        <div class="bento-Visual-main">
-          <img src="image/hero-student.webp" alt="Học viên thực chiến công nghệ tại PAT ACADEMY">
-          <div class="bento-sticker-top">
-            <span>🟢</span>
-            <span>100% Dự Án Thật Doanh Nghiệp</span>
-          </div>
-          <div class="bento-sticker-bottom">
-            💼 Cam Kết Lương 12 - 25 Triệu
-          </div>
-        </div>
-
-        <div class="bento-mini-tile tile-mint">
-          <span class="bento-mini-badge">MENTOR 1-KÈM-1</span>
-          <h5>Tech Lead Trực Tiếp Review</h5>
-          <p>Sửa từng dòng code, chiến dịch Ads và UI Figma thực tế 24/7.</p>
-        </div>
-
-        <div class="bento-mini-tile tile-orange">
-          <span class="bento-mini-badge">AI LAB 2026</span>
-          <h5>Tích Hợp Công Cụ AI Mới Nhất</h5>
-          <p>Nhân 3 hiệu suất làm việc với bộ công cụ GenAI chuyên nghiệp.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 TRUST NUMBERS -->
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-icon">💼</div>
-      <div class="stat-text">
-        <h4>98.2%</h4>
-        <p>Có Việc Làm Sau 6 Tháng</p>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-icon">🏢</div>
-      <div class="stat-text">
-        <h4>150+</h4>
-        <p>Doanh Nghiệp Đối Tác Tuyển Dụng</p>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-icon">💰</div>
-      <div class="stat-text">
-        <h4>14.5 Tr</h4>
-        <p>Lương Khởi Điểm Trung Bình</p>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-icon">🎓</div>
-      <div class="stat-text">
-        <h4>25.000+</h4>
-        <p>Học Viên Đã Tốt Nghiệp</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 1: CÁC KHÓA HỌC MŨI NHỌN (INTERACTIVE CATALOG) -->
-  <section class="section-wrap" id="courses">
-    <div class="section-header">
-      <div class="section-tag">Chương Trình Đào Tạo</div>
-      <h3 class="section-heading">4 Ngành Nghề Đón Đầu Xu Hướng Lương Cao</h3>
-      <p class="section-desc">Giáo trình cập nhật liên tục theo nhu cầu thực tế của thị trường tuyển dụng trong nước &amp; quốc tế</p>
-    </div>
-
-    <!-- FILTER TABS -->
-    <div class="course-filter-tabs">
-      <button class="course-tab-btn active" onclick="filterCourses('all', this)">Tất Cả Khóa Học</button>
-      <button class="course-tab-btn" onclick="filterCourses('tech', this)">Lập Trình Web &amp; AI</button>
-      <button class="course-tab-btn" onclick="filterCourses('marketing', this)">Digital Marketing</button>
-      <button class="course-tab-btn" onclick="filterCourses('design', this)">Thiết Kế UI/UX</button>
-      <button class="course-tab-btn" onclick="filterCourses('english', this)">Tiếng Anh Doanh Nghiệp</button>
-    </div>
-
-    <div class="courses-grid">
-      <!-- KHÓA 1 -->
-      <div class="course-card" data-cat="tech">
-        <div class="course-img-wrap">
-          <span class="course-badge-tag">Bán Chạy Nhất</span>
-          <span class="course-discount-pill">-50%</span>
-          <img loading="lazy" src="image/coding-course.webp" alt="Lập trình Fullstack & AI">
-        </div>
-        <div class="course-body">
-          <div class="course-meta">
-            <span>⏱️ 5.5 Tháng</span>
-            <span>👥 15 Học viên/lớp</span>
-          </div>
-          <h4 class="course-title">Fullstack Web Developer &amp; Ứng Dụng AI Thực Chiến</h4>
-          <p class="course-outcome">Làm chủ HTML5/CSS3, JavaScript hiện đại, React.js, Node.js và tích hợp AI APIs xây dựng ứng dụng web thương mại hoàn chỉnh.</p>
-          <div class="course-salary">
-            <span>💼</span>
-            <span>Mức lương kỳ vọng: <strong>14 - 25 Triệu/tháng</strong></span>
-          </div>
-          <div class="course-bottom">
-            <div class="course-price-box">
-              <span>18.000.000đ</span>
-              <span>8.900.000đ</span>
-            </div>
-            <button class="btn-brand" style="padding: 8px 16px; font-size: 0.8rem;" onclick="enrollCourse('Fullstack Web & AI')">Đăng Ký</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- KHÓA 2 -->
-      <div class="course-card" data-cat="marketing">
-        <div class="course-img-wrap">
-          <span class="course-badge-tag">Chốt Đơn Tự Động</span>
-          <span class="course-discount-pill">-45%</span>
-          <img loading="lazy" src="image/marketing-course.webp" alt="Digital Marketing Master">
-        </div>
-        <div class="course-body">
-          <div class="course-meta">
-            <span>⏱️ 3.5 Tháng</span>
-            <span>👥 18 Học viên/lớp</span>
-          </div>
-          <h4 class="course-title">Growth Digital Marketing &amp; E-Commerce Master</h4>
-          <p class="course-outcome">Chinh phục chạy Ads đa kênh (Facebook, TikTok, Google Ads), xây dựng hệ thống phễu Automation và chiến lược Viral Content triệu view.</p>
-          <div class="course-salary">
-            <span>💼</span>
-            <span>Mức lương kỳ vọng: <strong>12 - 20 Triệu/tháng</strong></span>
-          </div>
-          <div class="course-bottom">
-            <div class="course-price-box">
-              <span>14.500.000đ</span>
-              <span>7.500.000đ</span>
-            </div>
-            <button class="btn-brand" style="padding: 8px 16px; font-size: 0.8rem;" onclick="enrollCourse('Digital Marketing Master')">Đăng Ký</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- KHÓA 3 -->
-      <div class="course-card" data-cat="design">
-        <div class="course-img-wrap">
-          <span class="course-badge-tag">Sáng Tạo Số</span>
-          <span class="course-discount-pill">-40%</span>
-          <img loading="lazy" src="image/design-course.webp" alt="UI/UX Product Design">
-        </div>
-        <div class="course-body">
-          <div class="course-meta">
-            <span>⏱️ 4 Tháng</span>
-            <span>👥 14 Học viên/lớp</span>
-          </div>
-          <h4 class="course-title">UI/UX Product Design Chuyên Nghiệp (Figma Master)</h4>
-          <p class="course-outcome">Từ nghiên cứu người dùng (User Research), Wireframe đến thiết kế Design System hoàn chỉnh trên Figma cho Website và Mobile App.</p>
-          <div class="course-salary">
-            <span>💼</span>
-            <span>Mức lương kỳ vọng: <strong>13 - 22 Triệu/tháng</strong></span>
-          </div>
-          <div class="course-bottom">
-            <div class="course-price-box">
-              <span>15.000.000đ</span>
-              <span>8.200.000đ</span>
-            </div>
-            <button class="btn-brand" style="padding: 8px 16px; font-size: 0.8rem;" onclick="enrollCourse('UI/UX Product Design')">Đăng Ký</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- KHÓA 4 -->
-      <div class="course-card" data-cat="english">
-        <div class="course-img-wrap">
-          <span class="course-badge-tag">Hội Nhập Toàn Cầu</span>
-          <span class="course-discount-pill">-50%</span>
-          <img loading="lazy" src="image/ielts-course.webp" alt="Business English & IELTS">
-        </div>
-        <div class="course-body">
-          <div class="course-meta">
-            <span>⏱️ 4.5 Tháng</span>
-            <span>👥 12 Học viên/lớp</span>
-          </div>
-          <h4 class="course-title">Business English &amp; Phỏng Vấn Doanh Nghiệp Đa Quốc Gia</h4>
-          <p class="course-outcome">Luyện phản xạ giao tiếp công sở, thuyết trình dự án bằng tiếng Anh và tự tin vượt qua các vòng phỏng vấn gắt gao của tập đoàn nước ngoài.</p>
-          <div class="course-salary">
-            <span>💼</span>
-            <span>Mức lương kỳ vọng: <strong>15 - 30 Triệu/tháng</strong></span>
-          </div>
-          <div class="course-bottom">
-            <div class="course-price-box">
-              <span>16.000.000đ</span>
-              <span>7.900.000đ</span>
-            </div>
-            <button class="btn-brand" style="padding: 8px 16px; font-size: 0.8rem;" onclick="enrollCourse('Business English')">Đăng Ký</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: 4 CHẶNG ĐÀO TẠO THỰC CHIẾN (CAREER ROADMAP) -->
-  <section class="roadmap-section" id="roadmap">
-    <div class="section-header">
-      <div class="section-tag">Lộ Trình Đào Tạo</div>
-      <h3 class="section-heading">Hành Trình Bứt Phá Từ Số 0 Đến Chuyên Nghiệp</h3>
-      <p class="section-desc">Mô hình đào tạo Agile thực chiến tương tự quy trình làm việc thực tế tại các công ty công nghệ</p>
-    </div>
-
-    <div class="roadmap-grid">
-      <div class="roadmap-card">
-        <div class="stage-step">1</div>
-        <div class="stage-duration">Tuần 1 - 4</div>
-        <h4 class="stage-title">Nền Tảng Tư Duy &amp; Kỹ Thuật Gốc</h4>
-        <p class="stage-desc">Nắm vững nguyên lý cốt lõi, tư duy giải quyết vấn đề và làm chủ bộ công cụ chuyên môn tiêu chuẩn ngành.</p>
-      </div>
-
-      <div class="roadmap-card">
-        <div class="stage-step">2</div>
-        <div class="stage-duration">Tuần 5 - 12</div>
-        <h4 class="stage-title">Thực Chiến Đồ Án Nhóm (Team Project)</h4>
-        <p class="stage-desc">Làm việc theo nhóm mô phỏng Scrum Team. Trực tiếp thực hiện 2 dự án mini dưới sự review code khắt khe của Mentor.</p>
-      </div>
-
-      <div class="roadmap-card">
-        <div class="stage-step">3</div>
-        <div class="stage-duration">Tuần 13 - 18</div>
-        <h4 class="stage-title">Đồ Án Tốt Nghiệp (Capstone Project)</h4>
-        <p class="stage-desc">Xây dựng sản phẩm hoàn chỉnh mang tính thực tế cao để đưa vào Portfolio cá nhân, được chấm bởi Giám đốc Doanh nghiệp.</p>
-      </div>
-
-      <div class="roadmap-card">
-        <div class="stage-step">4</div>
-        <div class="stage-duration">Tuần 19 - 24</div>
-        <h4 class="stage-title">Phỏng Vấn Thử &amp; Nhận Việc Làm</h4>
-        <p class="stage-desc">Mock Interview 1:1 với chuyên gia tuyển dụng, tối ưu CV và giới thiệu trực tiếp vào mạng lưới 150+ doanh nghiệp liên kết.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: TRẮC NGHIỆM CHỌN NGHỀ NGHIỆP AI QUIZ -->
-  <section class="section-wrap" id="quiz">
-    <div class="quiz-card">
-      <div class="section-header" style="margin-bottom: 28px;">
-        <div class="section-tag">Trợ Lý Định Hướng</div>
-        <h3 class="section-heading" style="font-size: 2.1rem;">Trắc Nghiệm Định Hướng Nghề Nghiệp AI</h3>
-        <p class="section-desc">Chỉ mất 30 giây để tìm ra ngành nghề phù hợp nhất với tính cách và mục tiêu tài chính của bạn</p>
-      </div>
-
-      <div class="quiz-grid">
-        <div class="quiz-field">
-          <label>1. Sở Thích &amp; Điểm Mạnh Nhất</label>
-          <select id="quizTrait">
-            <option value="logic">Tư duy logic, thích giải đố và công nghệ mới</option>
-            <option value="creative">Sáng tạo, thích cái đẹp, nhạy cảm với hình ảnh</option>
-            <option value="business">Thích kinh doanh, giao tiếp, bán hàng và số liệu</option>
-            <option value="language">Thích ngoại ngữ, làm việc với đối tác quốc tế</option>
-          </select>
-        </div>
-
-        <div class="quiz-field">
-          <label>2. Xuất Phát Điểm Của Bạn</label>
-          <select id="quizBackground">
-            <option value="zero">Chưa biết gì, người trái ngành muốn đổi nghề</option>
-            <option value="student">Sinh viên các trường CĐ/ĐH muốn học thêm thực chiến</option>
-            <option value="upgrade">Đã đi làm muốn nâng cấp kỹ năng và tăng lương</option>
-          </select>
-        </div>
-
-        <div class="quiz-field">
-          <label>3. Mục Tiêu Lương Kỳ Vọng</label>
-          <select id="quizSalary">
-            <option value="12-18">Từ 12 - 18 Triệu/tháng</option>
-            <option value="18-25" selected>Từ 18 - 25 Triệu/tháng</option>
-            <option value="25+">Trên 25 Triệu/tháng (Làm Remote quốc tế)</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="text-align: center;">
-        <button class="btn-brand" style="padding: 14px 36px; font-size: 0.96rem;" onclick="runCareerQuiz()">
-          <span>🔮 Phân Tích Lộ Trình Phù Hợp</span>
-        </button>
-      </div>
-
-      <!-- KẾT QUẢ QUIZ -->
-      <div class="quiz-result-box" id="quizResult">
-        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-          <div style="font-size: 2.8rem; background: var(--bg-white); border: var(--border-ink); border-radius: 16px; width: 72px; height: 72px; display: grid; place-items: center; box-shadow: var(--shadow-sm);">🎯</div>
-          <div style="flex: 1; min-width: 240px;">
-            <div class="quiz-result-tag">Kết Quả Đề Xuất Dành Cho Bạn</div>
-            <h4 id="quizResTitle" class="quiz-res-title">Khóa Học Fullstack Web Developer &amp; AI</h4>
-            <p id="quizResDesc" class="quiz-res-desc">Với tư duy logic và mục tiêu thu nhập cao, ngành Lập Trình Web kết hợp AI là bệ phóng hoàn hảo nhất. Học viện hỗ trợ 100% lộ trình từ con số 0.</p>
-            <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
-              <span class="quiz-scholar-pill">🎁 Học bổng áp dụng: Giảm ngay 50%</span>
-              <button class="btn-brand" style="padding: 8px 18px; font-size: 0.82rem;" onclick="enrollCourse('Khóa học phù hợp từ Quiz')">
-                Đăng Ký Học Thử Khóa Này
-              </button>
+          <div class="track-detail-col">
+            <h3 class="track-title" id="trackTitle">Lập trình Web Fullstack</h3>
+            <p class="track-desc" id="trackDesc">Đi từ nền tảng HTML, CSS, JavaScript hiện đại đến xây dựng API và cơ sở dữ liệu triển khai trực tiếp trên môi trường cloud.</p>
+            <div class="syllabus-list" id="syllabusList"></div>
+            <div style="padding-top: 8px;">
+              <button type="button" class="btn-primary" id="chooseTrackBtn">Đăng ký nhận đề cương khóa này</button>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 4: GÓC CỰU HỌC VIÊN THÀNH CÔNG -->
-  <section class="section-wrap" id="alumni" style="padding-top: 10px;">
-    <div class="section-header">
-      <div class="section-tag">Câu Chuyện Người Thật Việc Thật</div>
-      <h3 class="section-heading">Cựu Học Viên Đã Thay Đổi Sự Nghiệp Như Thế Nào?</h3>
-      <p class="section-desc">Những tấm gương từ người chưa biết gì chuyển ngành thành công sang các tập đoàn công nghệ lớn</p>
-    </div>
+    <section class="finder-section" id="chon-nganh">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Định hướng ngành học phù hợp trong một phút</h2>
+          <p class="section-lead">Chọn ba câu trả lời sát nhất với hoàn cảnh hiện tại, hệ thống sẽ gợi ý lộ trình sát mục tiêu của bạn.</p>
+        </div>
 
-    <div class="alumni-grid">
-      <div class="alumni-card">
-        <div class="alumni-header">
-          <img loading="lazy" src="image/instructor-1.webp" alt="Nguyễn Minh Quân" class="alumni-avatar">
-          <div class="alumni-info">
-            <h4>Nguyễn Minh Quân</h4>
-            <p>Từ nhân viên kinh doanh ➔ Frontend Developer tại VNG</p>
+        <div class="finder-grid">
+          <form class="finder-steps" id="finderForm">
+            <fieldset class="finder-q" style="border: none;">
+              <legend>Mục tiêu chính của bạn trong 6 tháng tới</legend>
+              <div class="radio-stack">
+                <label class="radio-row is-active">
+                  <input type="radio" name="goal" value="build" checked>
+                  <span>Tự tay xây dựng sản phẩm web và ứng dụng hoàn chỉnh</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="goal" value="visual">
+                  <span>Thiết kế trải nghiệm người dùng và giao diện số trực quan</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="goal" value="growth">
+                  <span>Phát triển nội dung, quảng cáo và tăng trưởng doanh thu</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="goal" value="cert">
+                  <span>Đạt chứng chỉ ngoại ngữ để du học hoặc xét tốt nghiệp</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="finder-q" style="border: none;">
+              <legend>Quỹ thời gian bạn có thể dành ra mỗi tuần</legend>
+              <div class="radio-stack">
+                <label class="radio-row is-active">
+                  <input type="radio" name="pace" value="deep" checked>
+                  <span>Từ 10 giờ trở lên, muốn học sâu và làm dự án lớn</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="pace" value="balanced">
+                  <span>Khoảng 6 đến 8 giờ, song song với việc học hoặc đi làm</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="finder-q" style="border: none; border-bottom: none;">
+              <legend>Phong cách làm việc bạn cảm thấy hứng thú nhất</legend>
+              <div class="radio-stack">
+                <label class="radio-row is-active">
+                  <input type="radio" name="style" value="logic" checked>
+                  <span>Tư duy logic, giải quyết vấn đề và tối ưu hệ thống</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="style" value="empathy">
+                  <span>Quan sát hành vi người dùng, sắp xếp bố cục và câu chữ</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="finder-result" aria-live="polite">
+            <h3 id="recTitle">Lập trình Web Fullstack</h3>
+            <p id="recReason">Lộ trình này khớp với mục tiêu xây dựng sản phẩm thật, tư duy logic và quỹ thời gian học sâu của bạn. Sau 6 tháng bạn có 2 dự án chạy trực tiếp để đưa vào hồ sơ ứng tuyển.</p>
+            <div style="padding-top: 8px;">
+              <button type="button" class="btn-primary" id="applyRecBtn" style="background-color: #FFFFFF; color: #111827;">Giữ suất tư vấn lộ trình này</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="mentors-section" id="giang-vien">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Học cùng giảng viên và cộng đồng cựu học viên</h2>
+          <p class="section-lead">Mỗi lớp giới hạn tối đa 18 học viên để giảng viên trực tiếp sửa bài, duyệt đồ án và góp ý từng dòng code hay bản vẽ.</p>
+        </div>
+
+        <div class="mentors-grid">
+          <article class="mentor-card">
+            <div class="mentor-photo">
+              <img src="image/instructor-1.webp" alt="Giảng viên Trần Minh Quân phụ trách chương trình Lập trình Web" loading="lazy">
+            </div>
+            <h3>Trần Minh Quân</h3>
+            <p>Technical Lead với 8 năm kinh nghiệm xây dựng hệ thống thương mại điện tử và hướng dẫn hơn 240 học viên Fullstack.</p>
+          </article>
+
+          <article class="mentor-card">
+            <div class="mentor-photo">
+              <img src="image/instructor-2.webp" alt="Giảng viên Nguyễn Lan Phương phụ trách chương trình Thiết kế UI/UX" loading="lazy">
+            </div>
+            <h3>Nguyễn Lan Phương</h3>
+            <p>Product Designer từng thiết kế ứng dụng tài chính và nền tảng SaaS tại TP.HCM, trực tiếp duyệt từng dự án thực tế cuối khóa.</p>
+          </article>
+
+          <article class="mentor-card">
+            <div class="mentor-photo">
+              <img src="image/alumni-success.webp" alt="Cựu học viên PAT Academy trình bày dự án tốt nghiệp" loading="lazy">
+            </div>
+            <h3>Câu chuyện học viên tốt nghiệp</h3>
+            <p>Học viên hoàn thành dự án thật trước khi kết thúc khóa học và tham gia buổi bảo vệ trực tiếp cùng đại diện doanh nghiệp tuyển dụng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="admission-section" id="dang-ky">
+      <div class="container admission-grid">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <h2 class="section-heading">Nhận đề cương chi tiết và lịch khai giảng gần nhất</h2>
+          <p class="section-lead">Để lại thông tin liên hệ, bộ phận học vụ sẽ gửi lộ trình từng tuần cùng lịch kiểm tra đầu vào miễn phí qua Zalo.</p>
+          <div style="padding-top: 12px; font-size: var(--text-sm); color: var(--ink-muted);">
+            Cơ sở Hà Nội: 88 Cầu Giấy · Hotline <span class="tabular">0387.637.982</span>
           </div>
         </div>
-        <p class="alumni-quote">
-          "Mình xuất thân từ ngành Du lịch, từng rất tự ti khi bắt đầu học code. Nhưng nhờ lộ trình chi tiết và sự kèm cặp tận tình của Mentor tại PAT ACADEMY, sau 5 tháng mình đã tự tin pass phỏng vấn vòng 3 tại VNG."
-        </p>
-        <div class="alumni-salary-badge">Lương hiện tại: 18.5 Triệu/tháng</div>
-      </div>
 
-      <div class="alumni-card">
-        <div class="alumni-header">
-          <img loading="lazy" src="image/instructor-2.webp" alt="Lê Thu Trang" class="alumni-avatar">
-          <div class="alumni-info">
-            <h4>Lê Thu Trang</h4>
-            <p>Từ kế toán nội bộ ➔ UI/UX Designer tại MoMo</p>
+        <form class="admission-form" id="admissionForm" novalidate>
+          <div class="form-row">
+            <div class="field-group">
+              <label for="stuName">Họ và tên</label>
+              <input type="text" id="stuName" class="field-input" placeholder="Ví dụ: Lê Hoàng Nam" required>
+            </div>
+            <div class="field-group">
+              <label for="stuPhone">Số điện thoại / Zalo</label>
+              <input type="tel" id="stuPhone" class="field-input" placeholder="Ví dụ: 0912345678" required>
+            </div>
           </div>
-        </div>
-        <p class="alumni-quote">
-          "Khóa học UI/UX ở đây không dạy lý thuyết suông mà bắt tay vào làm Design System thật ngay từ tuần thứ 3. Bộ Portfolio tốt nghiệp chính là tấm vé vàng giúp mình nhận 3 offer cùng lúc."
-        </p>
-        <div class="alumni-salary-badge">Lương hiện tại: 21.0 Triệu/tháng</div>
-      </div>
 
-      <div class="alumni-card">
-        <div class="alumni-header">
-          <img loading="lazy" src="image/alumni-success.webp" alt="Phạm Đức Anh" class="alumni-avatar">
-          <div class="alumni-info">
-            <h4>Phạm Đức Anh</h4>
-            <p>Sinh viên năm 3 ➔ Performance Marketer tại Shopee</p>
+          <div class="field-group">
+            <label for="stuTrack">Chuyên ngành bạn quan tâm</label>
+            <select id="stuTrack" class="field-input">
+              <option value="coding">Lập trình Web Fullstack</option>
+              <option value="design">Thiết kế UI/UX</option>
+              <option value="marketing">Digital Marketing</option>
+              <option value="ielts">IELTS Học thuật</option>
+            </select>
           </div>
-        </div>
-        <p class="alumni-quote">
-          "Nhờ được thực chiến ngân sách chạy Ads thật trong suốt khóa Digital Marketing, mình tích lũy được tư duy số liệu mà ở trường đại học không hề dạy. Vừa ra trường là có việc ngay."
-        </p>
-        <div class="alumni-salary-badge">Lương hiện tại: 16.0 Triệu/tháng</div>
+
+          <div class="field-group">
+            <label for="stuNote">Mục tiêu hoặc khung giờ thuận tiện trao đổi</label>
+            <textarea id="stuNote" class="field-input" rows="3" placeholder="Ví dụ: Mình đang là sinh viên năm 3, muốn học buổi tối"></textarea>
+          </div>
+
+          <div class="admission-error" id="admissionError" role="alert"></div>
+          <div class="admission-slip" id="admissionSlip" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn-primary">Gửi đăng ký nhận đề cương</button>
+        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- SECTION 5: ĐĂNG KÝ NHẬN HỌC BỔNG -->
-  <section class="scholarship-section" id="scholarship">
-    <div class="scholarship-info">
-      <div class="section-tag">Cơ Hội Đặc Biệt</div>
-      <h3 class="scholarship-heading">
-        Đăng Ký Nhận Học Bổng
-        <span>Tài Năng Giảm 50%</span>
-      </h3>
-      <p style="color: var(--text-slate); font-size: 0.96rem; font-weight: 500; line-height: 1.7; margin-bottom: 24px;">
-        Quỹ khuyến học công nghệ PAT ACADEMY trao tặng 30 suất học bổng đặc biệt cho các bạn trẻ có ý chí bứt phá sự nghiệp trong đợt tuyển sinh này.
-      </p>
-
-      <div class="perk-list">
-        <div class="perk-item">
-          <span class="perk-check">✓</span>
-          <span>Giảm trực tiếp 50% học phí trọn gói khóa học.</span>
-        </div>
-        <div class="perk-item">
-          <span class="perk-check">✓</span>
-          <span>Tặng trọn bộ tài khoản học tập AI &amp; Khóa học Tiếng Anh chuyên ngành (Trị giá 4.500.000đ).</span>
-        </div>
-        <div class="perk-item">
-          <span class="perk-check">✓</span>
-          <span>Ký hợp đồng cam kết giới thiệu việc làm sau tốt nghiệp.</span>
-        </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">PAT Academy</div>
+        <span>Bản mẫu website giáo dục và đào tạo thiết kế bởi PAT TECH</span>
       </div>
-
-      <div class="hotline-bento-box">
-        <div>
-          <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--brand-indigo); font-weight: 800; text-transform: uppercase;">Hotline Giải Đáp Tuyển Sinh Trực Tiếp</p>
-          <p style="font-size: 1.45rem; font-weight: 900; color: var(--text-ink); font-family: var(--font-mono);">1800 6936</p>
-        </div>
-        <span style="font-size: 2rem;">☎️</span>
+      <div>
+        <span>88 Cầu Giấy, Hà Nội · <a href="https://zalo.me/0387637982" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Nhắn Zalo 0387.637.982</a></span>
       </div>
-    </div>
-
-    <div class="scholarship-card">
-      <h4 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--text-ink); margin-bottom: 6px;">Đơn Đăng Ký Xét Tuyển Học Bổng</h4>
-      <p style="font-size: 0.86rem; color: var(--text-slate); font-weight: 500; margin-bottom: 22px;">Điền thông tin để chuyên viên đào tạo liên hệ tư vấn lộ trình và cấp mã học bổng</p>
-
-      <form onsubmit="handleScholarSubmit(event)">
-        <div class="form-group-edu">
-          <label>Họ Và Tên Học Viên</label>
-          <input type="text" id="stuName" placeholder="Ví dụ: Nguyễn Văn Hoàng" required>
-        </div>
-
-        <div class="form-group-edu">
-          <label>Số Điện Thoại / Zalo</label>
-          <input type="tel" id="stuPhone" placeholder="090x xxx xxx" required>
-        </div>
-
-        <div class="form-group-edu">
-          <label>Email Nhận Tài Liệu Học Thử</label>
-          <input type="email" id="stuEmail" placeholder="hoangnguyen@gmail.com" required>
-        </div>
-
-        <div class="form-group-edu">
-          <label>Khóa Học Quan Tâm Nhất</label>
-          <select id="stuCourse">
-            <option value="Fullstack Web Developer & AI Engineering">Fullstack Web Developer &amp; AI Engineering</option>
-            <option value="Growth Digital Marketing & E-Commerce">Growth Digital Marketing &amp; E-Commerce</option>
-            <option value="UI/UX Product Design Chuyên Nghiệp">UI/UX Product Design Chuyên Nghiệp</option>
-            <option value="Business English & Phỏng Vấn Doanh Nghiệp">Business English &amp; Phỏng Vấn Doanh Nghiệp</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn-brand" style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px; font-size: 0.95rem;">
-          <span>🎓 Xác Nhận Đăng Ký &amp; Nhận Học Bổng</span>
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER CHUẨN ĐỒNG BỘ PAT TECH PHẠM ANH TUẤN -->
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-          <div class="logo-emblem" style="width: 40px; height: 40px; font-size: 1.2rem;">🎓</div>
-          <span style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; color: var(--text-ink);">PAT ACADEMY</span>
-        </div>
-        <p style="font-size: 0.88rem; color: var(--text-slate); font-weight: 500; line-height: 1.65; margin-bottom: 16px;">
-          Học viện Đào tạo Kỹ năng Số &amp; Công nghệ Thực chiến chuẩn Doanh nghiệp. Tiên phong đào tạo theo dự án và cam kết việc làm bằng hợp đồng pháp lý.
-        </p>
-        <p style="font-size: 0.84rem; color: var(--brand-indigo); font-weight: 700;">
-          📍 3 Cơ sở trung tâm đào tạo công nghệ cao tại Hà Nội, Đà Nẵng &amp; TP.HCM.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Khóa Học Tiêu Biểu</h4>
-        <ul class="footer-links">
-          <li><a href="#courses">Lập trình Fullstack Web &amp; AI</a></li>
-          <li><a href="#courses">Digital Marketing &amp; E-Commerce</a></li>
-          <li><a href="#courses">Thiết kế UI/UX Product Design</a></li>
-          <li><a href="#courses">Tiếng Anh thương mại Business English</a></li>
-          <li><a href="#roadmap">Lộ trình đào tạo 4 chặng</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Đặc Quyền Học Viên</h4>
-        <ul class="footer-links">
-          <li><a href="#scholarship">Học bổng tài năng giảm 50%</a></li>
-          <li><a href="#alumni">Cam kết việc làm bằng văn bản</a></li>
-          <li><a href="#">Trợ giảng 1-kèm-1 hỗ trợ 24/7</a></li>
-          <li><a href="#">Học lại miễn phí nếu chưa vững</a></li>
-          <li><a href="#">Tham gia mạng lưới 25.000+ Alumni</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Hệ Thống Cơ Sở</h4>
-        <p style="font-size: 0.85rem; color: var(--text-slate); font-weight: 500; line-height: 1.6; margin-bottom: 8px;">
-          • CS Hà Nội: Tầng 6, Tòa nhà PAT Tower, Cầu Giấy, Hà Nội.
-        </p>
-        <p style="font-size: 0.85rem; color: var(--text-slate); font-weight: 500; line-height: 1.6; margin-bottom: 14px;">
-          • CS TP.HCM: 284 Ba Tháng Hai, Phường 12, Quận 10, TP.HCM.
-        </p>
-        <div style="background: var(--bento-lavender); border: var(--border-ink); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow-sm);">
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand-indigo); text-transform: uppercase; font-weight: 800;">Tổng Đài Tuyển Sinh Toàn Quốc</div>
-          <div style="font-size: 1.3rem; font-weight: 900; color: var(--text-ink); font-family: var(--font-mono);">1800 6936</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- BẢN QUYỀN ĐỒNG BỘ PHẠM ANH TUẤN - PAT TECH -->
-    <div class="footer-bottom">
-      <p>© 2026 PAT TECH (Phạm Anh Tuấn). Toàn bộ bản quyền giao diện và hệ thống được bảo lưu.</p>
-      <p>Thiết kế &amp; Phát triển độc quyền bởi <a href="../../index.html" style="color: var(--brand-indigo); text-decoration: none; font-weight: 800;">PAT TECH - Phạm Anh Tuấn</a>.</p>
     </div>
   </footer>
 
-  <!-- MODAL XÁC NHẬN HỌC BỔNG -->
-  <div class="modal-overlay" id="scholarModal">
-    <div class="scholar-modal">
-      <div style="display: inline-block; background: var(--pop-yellow); border: var(--border-ink); color: var(--text-ink); font-family: var(--font-mono); font-weight: 800; font-size: 0.75rem; letter-spacing: 1px; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; margin-bottom: 14px; box-shadow: 2px 2px 0px #0F172A;">
-        Học Bổng Đã Được Giữ Chỗ
-      </div>
-      <div style="font-size: 2.6rem; margin-bottom: 10px;">🎉</div>
-      <h3 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--text-ink); margin-bottom: 8px;">
-        Chúc Mừng Bạn Đã Đăng Ký Thành Công!
-      </h3>
-      <p style="font-size: 0.9rem; color: var(--text-slate); font-weight: 500; margin-bottom: 20px;">
-        Chuyên viên tư vấn đào tạo của PAT ACADEMY sẽ liên hệ với bạn trong vòng 15 phút để hướng dẫn nhận giáo trình học thử:
-      </p>
-
-      <div class="scholar-ticket">
-        <div style="font-size: 0.86rem; color: var(--text-slate); margin-bottom: 6px;">Học viên: <strong id="modalStuName" style="color: var(--text-ink); font-weight: 800;"></strong></div>
-        <div style="font-size: 0.86rem; color: var(--text-slate); margin-bottom: 6px;">Khóa học: <strong id="modalStuCourse" style="color: var(--brand-indigo); font-weight: 800;"></strong></div>
-        <div style="font-size: 0.86rem; color: var(--text-slate);">Mã Học Bổng 50%: <strong id="modalScholarCode" style="color: var(--pop-orange); font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; letter-spacing: 1.5px;"></strong></div>
-      </div>
-
-      <button class="btn-brand" style="width: 100%; justify-content: center;" onclick="closeModal()">
-        Hoàn Tất &amp; Đóng
-      </button>
-    </div>
-  </div>
-
   <script>
-    // COUNTDOWN TIMER LOGIC
-    let timeSeconds = 2 * 86400 + 14 * 3600 + 38 * 60 + 45;
-    setInterval(() => {
-      if (timeSeconds > 0) {
-        timeSeconds--;
-        const d = Math.floor(timeSeconds / 86400);
-        const h = Math.floor((timeSeconds % 86400) / 3600);
-        const m = Math.floor((timeSeconds % 3600) / 60);
-        const s = timeSeconds % 60;
+    (function () {
+      const TRACKS = {
+        coding: {
+          title: 'Lập trình Web Fullstack',
+          image: 'image/coding-course.webp',
+          alt: 'Khóa học Lập trình Web Fullstack tại PAT Academy',
+          duration: '6 tháng (72 buổi thực hành)',
+          schedule: 'Tối 2, 4, 6 hoặc cuối tuần',
+          capstone: 'Nền tảng đặt hàng trực tuyến hoàn chỉnh',
+          desc: 'Đi từ nền tảng HTML, CSS, JavaScript hiện đại đến xây dựng API và cơ sở dữ liệu triển khai trực tiếp trên môi trường cloud.',
+          modules: [
+            { title: 'Nền tảng giao diện chuẩn responsive', body: 'Nắm vững cấu trúc ngữ nghĩa HTML5, hệ thống bố cục CSS Grid/Flexbox và kỹ thuật tối ưu hiển thị trên di động.' },
+            { title: 'JavaScript hiện đại và tương tác ứng dụng', body: 'Làm chủ xử lý bất đồng bộ, quản lý trạng thái giỏ hàng, kiểm tra dữ liệu biểu mẫu và gọi API thực tế.' },
+            { title: 'Backend, xác thực và cơ sở dữ liệu', body: 'Thiết kế REST API an toàn, lưu trữ dữ liệu quan hệ, phân quyền tài khoản và ghi nhận đơn hàng theo thời gian thực.' },
+            { title: 'Triển khai cloud và bảo vệ đồ án', body: 'Đóng gói dự án, gắn tên miền thật, kiểm tra hiệu năng tải trang và trình bày trước hội đồng doanh nghiệp.' }
+          ]
+        },
+        design: {
+          title: 'Thiết kế UI/UX',
+          image: 'image/design-course.webp',
+          alt: 'Khóa học Thiết kế UI/UX tại PAT Academy',
+          duration: '4 tháng (48 buổi studio)',
+          schedule: 'Tối 3, 5, 7 hoặc cuối tuần',
+          capstone: 'Ứng dụng di động và design system hoàn chỉnh',
+          desc: 'Rèn tư duy nghiên cứu người dùng, xây dựng cấu trúc thông tin mạch lạc và hoàn thiện giao diện sản phẩm chuyên nghiệp trên Figma.',
+          modules: [
+            { title: 'Nghiên cứu người dùng và luồng thao tác', body: 'Phỏng vấn nhanh, xác định điểm nghẽn trải nghiệm, vẽ sơ đồ hành trình và phác thảo khung sườn wireframe.' },
+            { title: 'Hệ thống chữ, màu sắc và lưới bố cục', body: 'Thiết lập tỷ lệ kiểu chữ dễ đọc, phối bảng màu đạt độ tương phản chuẩn và làm chủ quy tắc khoảng trắng.' },
+            { title: 'Thiết kế thành phần và prototype tương tác', body: 'Tạo biến số màu sắc, thư viện component linh hoạt trên Figma và dựng bản thử nghiệm bấm được như app thật.' },
+            { title: 'Kiểm thử thực tế và hoàn thiện portfolio', body: 'Thu thập phản hồi từ người dùng thử, chỉnh sửa chi tiết nhỏ và trình bày case study thuyết phục nhà tuyển dụng.' }
+          ]
+        },
+        marketing: {
+          title: 'Digital Marketing',
+          image: 'image/marketing-course.webp',
+          alt: 'Khóa học Digital Marketing thực chiến tại PAT Academy',
+          duration: '3,5 tháng (42 buổi thực chiến)',
+          schedule: 'Tối 2, 4, 6 từ 19:00 đến 21:00',
+          capstone: 'Kế hoạch tăng trưởng đa kênh có số liệu đo lường',
+          desc: 'Kết hợp viết nội dung chuyển đổi, tối ưu tìm kiếm tự nhiên, triển khai quảng cáo trả phí và đọc hiểu số liệu để tối ưu chi phí.',
+          modules: [
+            { title: 'Nghiên cứu khách hàng và định vị thông điệp', body: 'Phân tích đối thủ cạnh tranh, xây dựng chân dung khách mua hàng và viết thông điệp bán hàng rõ lợi ích.' },
+            { title: 'Nội dung đa kênh và SEO thực tế', body: 'Lập cấu trúc bài viết chuẩn tìm kiếm, tổ chức lịch đăng bài cho website, fanpage và video ngắn.' },
+            { title: 'Quảng cáo chuyển đổi và phễu giữ chân', body: 'Thiết lập chiến dịch thử nghiệm nhỏ, theo dõi chi phí trên mỗi liên hệ và tối ưu trang đích thu khách.' },
+            { title: 'Báo cáo đo lường và tối ưu ngân sách', body: 'Đọc chỉ số từ Google Analytics và trình quản lý quảng cáo để đưa ra quyết định phân bổ ngân sách chính xác.' }
+          ]
+        },
+        ielts: {
+          title: 'IELTS Học thuật',
+          image: 'image/ielts-course.webp',
+          alt: 'Lớp luyện thi IELTS Học thuật tại PAT Academy',
+          duration: '5 tháng theo đầu vào cá nhân',
+          schedule: 'Linh hoạt 3 buổi mỗi tuần',
+          capstone: 'Chuỗi 4 buổi thi thử chuẩn cấu trúc quốc tế',
+          desc: 'Tập trung xây nền từ vựng học thuật, sửa bài viết chi tiết từng câu và luyện phản xạ nói 1:1 cùng giảng viên giàu kinh nghiệm.',
+          modules: [
+            { title: 'Chiến thuật Nghe và Đọc có kiểm soát thời gian', body: 'Nhận diện dạng câu hỏi bẫy, kỹ thuật đọc lướt tìm ý chính và ghi chép thông tin quan trọng nhanh gọn.' },
+            { title: 'Writing Task 1 mô tả dữ liệu mạch lạc', body: 'Phân tích biểu đồ, so sánh số liệu chính xác và tổ chức đoạn văn rõ ràng bằng từ nối tự nhiên.' },
+            { title: 'Writing Task 2 lập luận chặt chẽ', body: 'Phát triển ý tưởng thuyết phục, tránh lan man lạc đề và được giảng viên chấm sửa trực tiếp từng bài.' },
+            { title: 'Speaking phản xạ tự nhiên và chấm phát âm', body: 'Luyện trả lời theo chủ đề thực tế, cải thiện ngữ điệu, nối âm và tự tin trao đổi ở cả ba phần thi.' }
+          ]
+        }
+      };
 
-        document.getElementById('timerDays').innerText = d < 10 ? '0' + d : d;
-        document.getElementById('timerHours').innerText = h < 10 ? '0' + h : h;
-        document.getElementById('timerMins').innerText = m < 10 ? '0' + m : m;
-        document.getElementById('timerSecs').innerText = s < 10 ? '0' + s : s;
+      let activeTrack = 'coding';
+
+      // Scroll header
+      const siteHeader = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      // Mobile nav
+      const mobileNav = document.getElementById('mobileNav');
+      document.getElementById('openMenuBtn').addEventListener('click', () => mobileNav.classList.add('is-open'));
+      document.getElementById('closeMenuBtn').addEventListener('click', () => mobileNav.classList.remove('is-open'));
+      mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileNav.classList.remove('is-open')));
+
+      // Track switcher + syllabus accordion
+      const trackTabs = document.querySelectorAll('.track-tab');
+      const trackImage = document.getElementById('trackImage');
+      const trackDuration = document.getElementById('trackDuration');
+      const trackSchedule = document.getElementById('trackSchedule');
+      const trackCapstone = document.getElementById('trackCapstone');
+      const trackTitle = document.getElementById('trackTitle');
+      const trackDesc = document.getElementById('trackDesc');
+      const syllabusList = document.getElementById('syllabusList');
+
+      function renderTrack(key) {
+        activeTrack = key;
+        const t = TRACKS[key];
+        trackTabs.forEach((btn) => {
+          const selected = btn.dataset.track === key;
+          btn.classList.toggle('is-active', selected);
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        trackImage.src = t.image;
+        trackImage.alt = t.alt;
+        trackDuration.textContent = t.duration;
+        trackSchedule.textContent = t.schedule;
+        trackCapstone.textContent = t.capstone;
+        trackTitle.textContent = t.title;
+        trackDesc.textContent = t.desc;
+
+        syllabusList.innerHTML = t.modules.map((m, idx) => `
+          <div class="syllabus-item ${idx === 0 ? 'is-open' : ''}">
+            <button type="button" class="syllabus-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+              <span>${m.title}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </button>
+            <div class="syllabus-panel">
+              <div class="syllabus-panel-inner">
+                <p>${m.body}</p>
+              </div>
+            </div>
+          </div>
+        `).join('');
       }
-    }, 1000);
 
-    // FILTER COURSES TABS
-    function filterCourses(cat, btn) {
-      document.querySelectorAll('.course-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      trackTabs.forEach((btn) => {
+        btn.addEventListener('click', () => renderTrack(btn.dataset.track));
+      });
 
-      const cards = document.querySelectorAll('.course-card');
-      cards.forEach(card => {
-        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
+      syllabusList.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.syllabus-trigger');
+        if (!trigger) return;
+        const item = trigger.closest('.syllabus-item');
+        const willOpen = !item.classList.contains('is-open');
+        syllabusList.querySelectorAll('.syllabus-item').forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.syllabus-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
         }
       });
-    }
 
-    // DIRECT ENROLL HELPER
-    function enrollCourse(courseName) {
-      const selectEl = document.getElementById('stuCourse');
-      selectEl.value = courseName;
-      if (!selectEl.value) {
-        const lower = courseName.toLowerCase();
-        for (const opt of selectEl.options) {
-          if (
-            (lower.includes('fullstack') && opt.value.includes('Fullstack')) ||
-            (lower.includes('marketing') && opt.value.includes('Marketing')) ||
-            (lower.includes('ui/ux') && opt.value.includes('UI/UX')) ||
-            (lower.includes('english') && opt.value.includes('English'))
-          ) {
-            selectEl.value = opt.value;
-            break;
-          }
-        }
-        if (!selectEl.value && selectEl.options.length > 0) {
-          selectEl.selectedIndex = 0;
+      renderTrack('coding');
+
+      const stuTrack = document.getElementById('stuTrack');
+      document.getElementById('chooseTrackBtn').addEventListener('click', () => {
+        stuTrack.value = activeTrack;
+        document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('stuName').focus({ preventScroll: true });
+      });
+
+      // Career Path Finder
+      const finderForm = document.getElementById('finderForm');
+      const recTitle = document.getElementById('recTitle');
+      const recReason = document.getElementById('recReason');
+      let recommendedTrack = 'coding';
+
+      function computeRecommendation() {
+        finderForm.querySelectorAll('.radio-row').forEach((lbl) => {
+          lbl.classList.toggle('is-active', lbl.querySelector('input').checked);
+        });
+        const goal = finderForm.querySelector('input[name="goal"]:checked').value;
+        const pace = finderForm.querySelector('input[name="pace"]:checked').value;
+        const style = finderForm.querySelector('input[name="style"]:checked').value;
+
+        if (goal === 'cert') {
+          recommendedTrack = 'ielts';
+          recTitle.textContent = 'IELTS Học thuật';
+          recReason.textContent = 'Phù hợp mục tiêu chinh phục chứng chỉ ngoại ngữ trong thời gian rõ ràng, kết hợp lịch học cân bằng và sửa bài viết sát lỗi từng câu.';
+        } else if (goal === 'growth') {
+          recommendedTrack = 'marketing';
+          recTitle.textContent = 'Digital Marketing';
+          recReason.textContent = `Hướng đi tối ưu cho người thích ${style === 'empathy' ? 'thấu hiểu tâm lý khách hàng' : 'đọc số liệu và tối ưu chuyển đổi'}, thời lượng gọn 3,5 tháng để bắt tay làm thực tế sớm.`;
+        } else if (goal === 'visual' || (goal === 'build' && style === 'empathy' && pace === 'balanced')) {
+          recommendedTrack = 'design';
+          recTitle.textContent = 'Thiết kế UI/UX';
+          recReason.textContent = 'Khớp với sở thích sắp xếp bố cục, quan sát hành vi người dùng và quỹ thời gian vừa phải. Bạn sẽ hoàn thiện một bộ sản phẩm trên Figma để ứng tuyển.';
+        } else {
+          recommendedTrack = 'coding';
+          recTitle.textContent = 'Lập trình Web Fullstack';
+          recReason.textContent = 'Lộ trình này khớp với mục tiêu xây dựng sản phẩm thật, tư duy logic và quỹ thời gian học sâu của bạn. Sau 6 tháng bạn có 2 dự án chạy trực tiếp để đưa vào hồ sơ ứng tuyển.';
         }
       }
-      document.getElementById('scholarship').scrollIntoView({ behavior: 'smooth' });
-    }
 
-    // CAREER QUIZ LOGIC
-    function runCareerQuiz() {
-      const trait = document.getElementById('quizTrait').value;
-      const resBox = document.getElementById('quizResult');
-      const title = document.getElementById('quizResTitle');
-      const desc = document.getElementById('quizResDesc');
+      finderForm.addEventListener('change', computeRecommendation);
+      computeRecommendation();
 
-      if (trait === 'logic') {
-        title.innerText = 'Khóa Học: Fullstack Web Developer & AI Engineering';
-        desc.innerText = 'Với tư duy logic xuất sắc, bạn rất phù hợp để trở thành Lập trình viên Web & Kỹ sư ứng dụng AI. Mức lương khởi điểm ngành này thuộc top cao nhất thị trường (15 - 25 Triệu).';
-      } else if (trait === 'creative') {
-        title.innerText = 'Khóa Học: UI/UX Product Design Chuyên Nghiệp';
-        desc.innerText = 'Gu thẩm mỹ tinh tế và sự nhạy bén thị giác là chìa khóa để bạn trở thành Product Designer. Nhu cầu thiết kế giao diện App & Web đang bùng nổ toàn cầu.';
-      } else if (trait === 'business') {
-        title.innerText = 'Khóa Học: Growth Digital Marketing & E-Commerce Master';
-        desc.innerText = 'Đam mê kinh doanh và số liệu kết hợp cùng kỹ năng chạy Ads thực chiến sẽ giúp bạn trở thành Growth Marketer có khả năng tự tạo doanh thu tiền tỷ cho doanh nghiệp.';
-      } else {
-        title.innerText = 'Khóa Học: Business English & Phỏng Vấn Quốc Tế';
-        desc.innerText = 'Ngoại ngữ chuyên ngành vững vàng sẽ giúp bạn tự tin ứng tuyển vào các tập đoàn đa quốc gia và nhận lương ngàn đô từ các công ty nước ngoài.';
-      }
+      document.getElementById('applyRecBtn').addEventListener('click', () => {
+        stuTrack.value = recommendedTrack;
+        renderTrack(recommendedTrack);
+        document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('stuName').focus({ preventScroll: true });
+      });
 
-      resBox.style.display = 'block';
-      resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+      // Admission form
+      const admissionForm = document.getElementById('admissionForm');
+      const admissionError = document.getElementById('admissionError');
+      const admissionSlip = document.getElementById('admissionSlip');
 
-    // SUBMIT SCHOLARSHIP FORM
-    function handleScholarSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('stuName').value.trim();
-      const course = document.getElementById('stuCourse').value;
+      admissionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        admissionError.textContent = '';
+        admissionSlip.classList.remove('is-visible');
 
-      const code = 'PAT-SCHOLAR-' + Math.floor(1000 + Math.random() * 9000);
+        const name = document.getElementById('stuName').value.trim();
+        const phone = document.getElementById('stuPhone').value.trim().replace(/\s+/g, '');
+        const trackName = stuTrack.options[stuTrack.selectedIndex].textContent;
 
-      document.getElementById('modalStuName').innerText = name;
-      document.getElementById('modalStuCourse').innerText = course;
-      document.getElementById('modalScholarCode').innerText = code;
+        if (name.length < 2) {
+          admissionError.textContent = 'Vui lòng nhập họ và tên của bạn.';
+          return;
+        }
+        if (!/^0\d{9}$/.test(phone)) {
+          admissionError.textContent = 'Số điện thoại cần đủ 10 chữ số bắt đầu bằng số 0.';
+          return;
+        }
 
-      document.getElementById('scholarModal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('scholarModal').classList.remove('open');
-      document.querySelector('.scholarship-card form').reset();
-    }
+        const code = 'PA-' + String(Math.floor(10000 + Math.random() * 89999));
+        admissionSlip.innerHTML = `<strong>Đã tiếp nhận hồ sơ ${code}</strong><br>Cảm ơn ${name}. Học vụ sẽ gửi đề cương khóa <strong>${trackName}</strong> qua Zalo ${phone} trong giờ làm việc (bản demo mô phỏng).`;
+        admissionSlip.classList.add('is-visible');
+      });
+    })();
   </script>
-  <script src="/js/demo-bridge.js"></script>
 </body>
 </html>

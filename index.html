@@ -1254,6 +1254,69 @@
       display: flex;
       align-items: center;
       gap: var(--sp-100);
+      flex-wrap: wrap;
+    }
+    .preview-brand-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 0 var(--sp-75);
+      transition: border-color 180ms var(--ease-out-expo);
+    }
+    .preview-brand-box:focus-within {
+      border-color: var(--accent);
+    }
+    .preview-brand-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ink-primary);
+      font-size: 13px;
+      line-height: 20px;
+      padding: 6px 24px 6px 6px;
+      width: 210px;
+    }
+    .preview-brand-input::placeholder {
+      color: var(--ink-muted);
+    }
+    .preview-brand-clear {
+      position: absolute;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--bg-hover);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .preview-brand-clear[hidden] {
+      display: none;
+    }
+    .preview-brand-clear:hover {
+      background-color: var(--bg-active);
+      color: var(--ink-primary);
+    }
+    @media (max-width: 767px) {
+      .preview-bar {
+        padding: var(--sp-100) var(--sp-200);
+        gap: var(--sp-75);
+      }
+      .preview-brand-box,
+      .preview-brand-input {
+        width: 100%;
+      }
+      .preview-bar-center {
+        width: 100%;
+      }
     }
     .preview-stage {
       flex: 1;
@@ -1622,7 +1685,7 @@
         </div>
 
         <div class="hero-bottom caption-2 hero-stagger">
-          <span>16 ngành nghề có sẵn · Hosting 0đ trọn đời gói Tinh Gọn · Bàn giao 100% mã nguồn</span>
+          <span>16 ngành nghề có sẵn · Hosting 0đ trọn đời cho web tĩnh · Bàn giao 100% mã nguồn</span>
           <a href="#showcase" style="color: rgba(255, 255, 255, 0.85);">Xem mẫu tiêu biểu</a>
         </div>
       </div>
@@ -2113,6 +2176,10 @@
       <div class="preview-bar-center">
         <button type="button" class="btn btn-primary button-sm" id="viewDesktopBtn">Máy tính</button>
         <button type="button" class="btn btn-secondary button-sm" id="viewMobileBtn">Điện thoại 390px</button>
+        <div class="preview-brand-box">
+          <input type="text" id="previewBrandInput" class="preview-brand-input" maxlength="36" placeholder="Thử tên thương hiệu của bạn..." aria-label="Thử tên thương hiệu của bạn trên bản mẫu">
+          <button type="button" class="preview-brand-clear" id="previewBrandClear" hidden aria-label="Khôi phục tên gốc">×</button>
+        </div>
       </div>
       <div class="preview-bar-right">
         <a href="demos/bat-dong-san/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary button-sm" id="openTabLink">Mở tab mới</a>
@@ -2485,6 +2552,83 @@
         }, 280);
       }
 
+      const previewBrandInput = document.getElementById('previewBrandInput');
+      const previewBrandClear = document.getElementById('previewBrandClear');
+
+      function updateLeafBrandElement(el, nextName) {
+        if (!el) return;
+        // Pick the deepest direct text node so sibling <svg> or <img> logos are never erased
+        const textNode = Array.from(el.childNodes).find(
+          (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0
+        );
+        if (textNode) {
+          if (el.dataset.origBrand === undefined) {
+            el.dataset.origBrand = textNode.textContent;
+          }
+          textNode.textContent = nextName ? nextName : el.dataset.origBrand;
+          return;
+        }
+        const innerSpan = el.querySelector('span:not(.brand-icon):not(.logo-emblem):not(.logo-mark)');
+        if (innerSpan && !innerSpan.querySelector('svg, img')) {
+          if (innerSpan.dataset.origBrand === undefined) {
+            innerSpan.dataset.origBrand = innerSpan.textContent;
+          }
+          innerSpan.textContent = nextName ? nextName : innerSpan.dataset.origBrand;
+        }
+      }
+
+      function applyBrandNameToIframe(rawName) {
+        const cleanName = (rawName || '').trim();
+        previewBrandClear.hidden = cleanName.length === 0;
+        let doc;
+        try {
+          doc = previewIframe.contentDocument;
+        } catch (err) {
+          return;
+        }
+        if (!doc || !doc.body) return;
+
+        const selectors = [
+          '.brand-link span',
+          '.brand-text h1',
+          '.brand-name',
+          '.brand-wordmark',
+          '.nav-brand',
+          '.logo-text',
+          '.brand',
+          'header .logo',
+          'header a.brand-link',
+          'header a.brand-mark'
+        ];
+        const matched = new Set();
+        selectors.forEach((sel) => {
+          doc.querySelectorAll(sel).forEach((el) => matched.add(el));
+        });
+        matched.forEach((el) => updateLeafBrandElement(el, cleanName));
+
+        if (doc.documentElement.dataset.origTitle === undefined) {
+          doc.documentElement.dataset.origTitle = doc.title;
+        }
+        if (cleanName) {
+          const origTitle = doc.documentElement.dataset.origTitle || '';
+          const parts = origTitle.split(/[|·–—-]/);
+          const suffix = parts.length > 1 ? ' | ' + parts.slice(1).join(' | ').trim() : '';
+          doc.title = cleanName + suffix;
+        } else {
+          doc.title = doc.documentElement.dataset.origTitle;
+        }
+      }
+
+      previewBrandInput.addEventListener('input', () => {
+        applyBrandNameToIframe(previewBrandInput.value);
+      });
+
+      previewBrandClear.addEventListener('click', () => {
+        previewBrandInput.value = '';
+        applyBrandNameToIframe('');
+        previewBrandInput.focus();
+      });
+
       previewIframe.addEventListener('load', () => {
         const currentSrc = previewIframe.getAttribute('src');
         if (!currentSrc || currentSrc === 'about:blank' || !previewModal.classList.contains('is-open')) {
@@ -2492,6 +2636,9 @@
         }
         previewSkeleton.classList.remove('is-visible');
         previewIframe.classList.add('is-loaded');
+        if (previewBrandInput.value.trim()) {
+          applyBrandNameToIframe(previewBrandInput.value);
+        }
       });
 
       viewDesktopBtn.addEventListener('click', () => setPreviewDevice('desktop'));
@@ -2499,6 +2646,11 @@
       document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
 
       document.getElementById('selectFromPreviewBtn').addEventListener('click', () => {
+        const typedBrand = previewBrandInput.value.trim();
+        const noteEl = document.getElementById('custNote');
+        if (typedBrand && noteEl && !noteEl.value.trim()) {
+          noteEl.value = `Thương hiệu dự kiến: ${typedBrand}`;
+        }
         closePreview();
         pickTemplateAndScroll(previewTemplateId);
       });

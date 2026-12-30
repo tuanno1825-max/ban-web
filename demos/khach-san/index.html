@@ -7,7 +7,7 @@
   <meta name="description" content="Khu nghỉ dưỡng sinh thái An Nhiên Retreat với biệt thự hồ bơi riêng, tắm khoáng Onsen thiên nhiên, bữa sáng nổi và ẩm thực hoàng hôn.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-sand: #F6F2EA;
@@ -21,8 +21,8 @@
       --border-sand: #DFD7C8;
       --ink: #1A2620;
       --ink-muted: #5A675F;
-      --font-sans: 'Manrope', system-ui, sans-serif;
-      --font-mono: 'Geist Mono', monospace;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
       --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -73,7 +73,7 @@
     }
 
     .mono {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-variant-numeric: tabular-nums;
     }
 
@@ -100,9 +100,10 @@
       align-items: center;
       gap: 12px;
       color: var(--forest);
-      font-weight: 800;
-      font-size: 1.125rem;
-      letter-spacing: -0.01em;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
     }
 
     .brand-icon {
@@ -231,7 +232,7 @@
     }
 
     .hero-kicker {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -241,11 +242,12 @@
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 4.1vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      max-width: 740px;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 780px;
       margin: 0 auto;
       padding-bottom: 6px;
     }
@@ -282,7 +284,7 @@
     }
 
     .bar-label {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
       color: var(--ink-muted);
       text-transform: uppercase;
@@ -339,7 +341,7 @@
     }
 
     .section-kicker {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -349,11 +351,15 @@
     }
 
     .section-title {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      font-weight: 800;
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.16;
       color: var(--forest);
       letter-spacing: -0.02em;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
     }
 
     .section-subtitle {
@@ -398,7 +404,7 @@
     }
 
     .exp-tab-code {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
       color: var(--terracotta);
       display: block;
@@ -525,7 +531,7 @@
     }
 
     .room-size {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       font-size: 0.8125rem;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -554,7 +560,7 @@
     }
 
     .room-stay-total {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       font-size: 1.125rem;
       font-weight: 700;
       color: var(--forest);
